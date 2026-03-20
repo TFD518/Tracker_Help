@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TikTok Tracker Help</title>
+    <style>
+      :root {
+        --bg: #f7fbfb;
+        --panel: rgba(255, 255, 255, 0.88);
+        --panel-strong: #ffffff;
+        --panel-ink: #111111;
+        --ink: #101010;
+        --muted: #525a61;
+        --soft-muted: #738089;
+        --line: rgba(0, 0, 0, 0.08);
+        --line-strong: rgba(0, 0, 0, 0.16);
+        --teal: #1CB7B3;
+        --teal-deep: #0e8d8a;
+        --pink: #FE2C55;
+        --pink-soft: rgba(254, 44, 85, 0.12);
+        --teal-soft: rgba(28, 183, 179, 0.14);
+        --black: #000000;
+        --success: #078b62;
+        --warn: #cb4e00;
+        --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.14);
+        --shadow-md: 0 18px 38px rgba(0, 0, 0, 0.1);
+        --shadow-sm: 0 12px 24px rgba(0, 0, 0, 0.08);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 14px;
+        --page-width: min(1380px, calc(100% - 28px));
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 16%, rgba(28, 183, 179, 0.22), transparent 20%),
+          radial-gradient(circle at 84% 12%, rgba(254, 44, 85, 0.2), transparent 22%),
+          radial-gradient(circle at 78% 72%, rgba(28, 183, 179, 0.14), transparent 24%),
+          linear-gradient(180deg, #fcffff 0%, #f6fbfb 48%, #ffffff 100%);
+        font: 16px/1.65 "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent 45%),
+          linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.28) 100%);
+        opacity: 0.8;
+        z-index: -2;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      code {
+        padding: 0 0.28em;
+        border-radius: 0.45em;
+        background: rgba(255, 255, 255, 0.8);
+        font: 700 0.94em/1.2 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      button,
+      a {
+        transition:
+          transform 180ms ease,
+          background-color 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .page-progress {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 4px;
+        z-index: 30;
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .page-progress span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--pink));
+        box-shadow: 0 0 18px rgba(254, 44, 85, 0.35);
+      }
+
+      .page {
+        width: var(--page-width);
+        margin: 0 auto;
+        padding: 24px 0 44px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+        gap: 28px;
+        padding: 32px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 36px;
+        background:
+          radial-gradient(circle at var(--pointer-x, 80%) var(--pointer-y, 18%), rgba(254, 44, 85, 0.16), transparent 20%),
+          radial-gradient(circle at 12% 18%, rgba(28, 183, 179, 0.2), transparent 24%),
+          linear-gradient(140deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.88));
+        box-shadow: var(--shadow-lg);
+        isolation: isolate;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(12px);
+        opacity: 0.7;
+        z-index: -1;
+      }
+
+      .hero::before {
+        top: -90px;
+        right: -50px;
+        width: 240px;
+        height: 240px;
+        background: radial-gradient(circle, rgba(254, 44, 85, 0.22), transparent 62%);
+        animation: orbit 12s ease-in-out infinite;
+      }
+
+      .hero::after {
+        bottom: -100px;
+        left: -40px;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(28, 183, 179, 0.22), transparent 64%);
+        animation: orbit 15s ease-in-out infinite reverse;
+      }
+
+      .hero-copy,
+      .hero-demo {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.88);
+        color: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        font: 700 12px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--teal), var(--pink));
+        box-shadow: 0 0 18px rgba(28, 183, 179, 0.6);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--panel-ink);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        max-width: 11ch;
+        font: 800 clamp(3rem, 6vw, 5.6rem)/0.94 "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
+        text-transform: uppercase;
+      }
+
+      .hero-copy > p {
+        margin: 18px 0 0;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 1.06rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        background: linear-gradient(90deg, var(--teal), #22d0cb);
+        color: #ffffff;
+        box-shadow: 0 18px 32px rgba(28, 183, 179, 0.28);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .metric {
+        position: relative;
+        overflow: hidden;
+        padding: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .metric::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--teal), var(--pink));
+      }
+
+      .metric-label {
+        color: var(--soft-muted);
+        font: 700 11px/1.2 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+
+      .metric:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 0, 0, 0.14);
+        box-shadow: 0 20px 34px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-demo {
+        display: grid;
+        gap: 18px;
+        align-self: stretch;
+      }
+
+      .demo-card,
+      .demo-stats {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow-md);
+      }
+
+      .demo-card {
+        padding: 22px;
+      }
+
+      .demo-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(28, 183, 179, 0), rgba(28, 183, 179, 0.9), rgba(254, 44, 85, 0.9), rgba(254, 44, 85, 0));
+      }
+
+      .demo-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.94);
+        color: #ffffff;
+        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .demo-label::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--pink);
+        box-shadow: 0 0 14px rgba(254, 44, 85, 0.6);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      .demo-card h2 {
+        margin-top: 16px;
+        font-size: clamp(1.7rem, 2vw, 2.3rem);
+      }
+
+      .demo-card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .workflow-stack {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .workflow-item {
+        position: relative;
+        padding: 14px 16px 14px 62px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 252, 252, 0.88));
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .workflow-item::before {
+        content: attr(data-step);
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--teal), var(--pink));
+        color: #ffffff;
+        font-weight: 800;
+      }
+
+      .workflow-item strong {
+        display: block;
+        font-size: 0.99rem;
+      }
+
+      .workflow-item span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .workflow-item:hover {
+        transform: translateX(4px);
+        border-color: rgba(28, 183, 179, 0.22);
+        box-shadow: 0 18px 28px rgba(28, 183, 179, 0.08);
+      }
+
+      .demo-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      .demo-stat {
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .demo-stat .stat-value {
+        display: block;
+        font: 800 2rem/1 "Avenir Next Condensed", "Arial Narrow", sans-serif;
+        color: var(--panel-ink);
+      }
+
+      .demo-stat .stat-label {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 24px;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 20px;
+        display: grid;
+        gap: 18px;
+        padding: 22px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--shadow-md);
+        backdrop-filter: blur(14px);
+      }
+
+      .toc-head span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--soft-muted);
+        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .toc-head span::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--teal);
+        box-shadow: 14px 0 0 0 var(--pink);
+        margin-right: 14px;
+      }
+
+      .toc h2 {
+        margin-top: 10px;
+        font-size: 1.4rem;
+      }
+
+      .toc p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .toc-meter {
+        height: 10px;
+        padding: 2px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      .toc-meter span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--teal), var(--pink));
+      }
+
+      .toc nav {
+        display: grid;
+        gap: 8px;
+      }
+
+      .toc a {
+        position: relative;
+        display: block;
+        padding: 11px 12px 11px 18px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .toc a::before {
+        content: "";
+        position: absolute;
+        inset: 12px auto 12px 8px;
+        width: 4px;
+        border-radius: 999px;
+        background: transparent;
+      }
+
+      .toc a:hover,
+      .toc a.active {
+        transform: translateX(3px);
+        background: linear-gradient(90deg, rgba(28, 183, 179, 0.1), rgba(254, 44, 85, 0.08));
+        border-color: rgba(0, 0, 0, 0.08);
+      }
+
+      .toc a.active::before {
+        background: linear-gradient(180deg, var(--teal), var(--pink));
+      }
+
+      .toc-note {
+        padding: 16px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(28, 183, 179, 0.12), rgba(254, 44, 85, 0.08));
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .toc-note strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .content {
+        display: grid;
+        gap: 20px;
+      }
+
+      .spotlight-band,
+      .section {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: var(--shadow-md);
+      }
+
+      .spotlight-band {
+        padding: 22px;
+      }
+
+      .spotlight-band::before,
+      .section::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--teal), var(--pink));
+      }
+
+      .spotlight-band-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .spotlight-card {
+        min-height: 100%;
+        padding: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        border-radius: 20px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 252, 252, 0.94));
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .spotlight-card strong {
+        display: block;
+        margin-top: 12px;
+        font-size: 1.03rem;
+      }
+
+      .spotlight-card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .spotlight-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .spotlight-kicker {
+        color: var(--soft-muted);
+        font: 700 11px/1.1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        padding: 28px;
+        transform: translateY(18px);
+        opacity: 0;
+        transition:
+          transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 520ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .section:hover {
+        border-color: rgba(0, 0, 0, 0.14);
+        box-shadow: 0 26px 54px rgba(0, 0, 0, 0.12);
+      }
+
+      .section.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .section-topline {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .section-kicker {
+        color: var(--soft-muted);
+        font: 700 11px/1.1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .section h2 {
+        margin-top: 8px;
+        font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+      }
+
+      .section-lead {
+        max-width: 62ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .badge-row,
+      .meta-row,
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+      }
+
+      .badge.auto {
+        background: rgba(28, 183, 179, 0.1);
+        color: var(--teal-deep);
+        border-color: rgba(28, 183, 179, 0.18);
+      }
+
+      .badge.auto::before {
+        background: var(--teal);
+      }
+
+      .badge.manual {
+        background: rgba(254, 44, 85, 0.1);
+        color: #cc0f40;
+        border-color: rgba(254, 44, 85, 0.18);
+      }
+
+      .badge.manual::before {
+        background: var(--pink);
+      }
+
+      .badge.paste {
+        background: rgba(0, 0, 0, 0.06);
+        color: var(--ink);
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+
+      .badge.paste::before {
+        background: var(--black);
+      }
+
+      .badge.reference {
+        background: linear-gradient(90deg, rgba(28, 183, 179, 0.08), rgba(254, 44, 85, 0.08));
+        color: var(--ink);
+        border-color: rgba(0, 0, 0, 0.08);
+      }
+
+      .badge.reference::before {
+        background: linear-gradient(180deg, var(--teal), var(--pink));
+      }
+
+      .hint {
+        position: relative;
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.08);
+        color: var(--ink);
+        cursor: help;
+        font: 800 13px/1 "Avenir Next", sans-serif;
+      }
+
+      .hint::before,
+      .hint::after {
+        position: absolute;
+        left: 50%;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 150ms ease,
+          transform 150ms ease;
+      }
+
+      .hint::before {
+        content: attr(data-tip);
+        bottom: calc(100% + 14px);
+        transform: translate(-50%, 8px);
+        width: min(250px, 56vw);
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.92);
+        color: #ffffff;
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+        font: 600 12px/1.45 "Avenir Next", sans-serif;
+        text-align: left;
+      }
+
+      .hint::after {
+        content: "";
+        bottom: calc(100% + 6px);
+        transform: translate(-50%, 8px);
+        border-top: 8px solid rgba(0, 0, 0, 0.92);
+        border-right: 8px solid transparent;
+        border-left: 8px solid transparent;
+      }
+
+      .hint:hover::before,
+      .hint:hover::after,
+      .hint.is-open::before,
+      .hint.is-open::after,
+      .hint:focus-visible::before,
+      .hint:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .hint:focus-visible {
+        outline: 2px solid var(--pink);
+        outline-offset: 2px;
+      }
+
+      .callout {
+        margin-top: 18px;
+        padding: 18px 20px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        background:
+          linear-gradient(90deg, rgba(28, 183, 179, 0.12), rgba(255, 255, 255, 0.9) 34%, rgba(254, 44, 85, 0.08));
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .callout.warn {
+        background:
+          linear-gradient(90deg, rgba(254, 44, 85, 0.14), rgba(255, 255, 255, 0.92) 36%, rgba(255, 221, 205, 0.46));
+      }
+
+      .steps,
+      .plain-list {
+        margin: 0;
+        padding-left: 22px;
+      }
+
+      .steps li,
+      .plain-list li {
+        margin: 12px 0;
+        padding-left: 6px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        min-height: 100%;
+        padding: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 22px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 252, 252, 0.94));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at top right, rgba(254, 44, 85, 0.1), transparent 32%),
+          radial-gradient(circle at bottom left, rgba(28, 183, 179, 0.12), transparent 38%);
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 0, 0, 0.14);
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card h3,
+      .card p,
+      .card .meta-row,
+      .card .callout {
+        position: relative;
+        z-index: 1;
+      }
+
+      .card h3 {
+        font-size: 1.08rem;
+      }
+
+      .card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .mini-table {
+        display: grid;
+        gap: 12px;
+      }
+
+      .mini-table-row {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(247, 252, 252, 0.94));
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .mini-table-row strong {
+        font-size: 1rem;
+      }
+
+      .mini-table-row span {
+        color: var(--muted);
+      }
+
+      .mini-table-row:hover {
+        transform: translateX(4px);
+        border-color: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 18px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      .soft-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 12px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        font: 700 12px/1 "Avenir Next", sans-serif;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .soft-pill:hover {
+        transform: translateY(-2px);
+        border-color: rgba(28, 183, 179, 0.2);
+        box-shadow: 0 14px 22px rgba(28, 183, 179, 0.08);
+      }
+
+      details {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 252, 252, 0.94));
+        overflow: hidden;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      details + details {
+        margin-top: 12px;
+      }
+
+      details[open] {
+        border-color: rgba(28, 183, 179, 0.28);
+        box-shadow: 0 14px 24px rgba(28, 183, 179, 0.08);
+      }
+
+      summary {
+        position: relative;
+        cursor: pointer;
+        list-style: none;
+        padding: 18px 56px 18px 18px;
+        font-weight: 700;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "+";
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.06);
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      details[open] summary::after {
+        content: "-";
+        background: rgba(28, 183, 179, 0.12);
+      }
+
+      .details-body {
+        padding: 0 18px 18px;
+        color: var(--muted);
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .back-to-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 0 14px;
+        min-height: 42px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .back-to-top:hover {
+        transform: translateY(-2px);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+
+        50% {
+          transform: scale(1.12);
+          opacity: 0.82;
+        }
+      }
+
+      @keyframes orbit {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        50% {
+          transform: translate3d(16px, 14px, 0) scale(1.08);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .section {
+          transform: none;
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .hero,
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .spotlight-band-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .toc {
+          position: static;
+        }
+
+        .hero h1 {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-metrics,
+        .grid.two,
+        .grid.three,
+        .demo-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .mini-table-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding-top: 18px;
+        }
+
+        .hero,
+        .spotlight-band,
+        .section,
+        .toc {
+          padding: 20px;
+          border-radius: 24px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .spotlight-band-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
+
+    <div class="page">
+      <header class="hero" id="top">
+        <div class="hero-copy">
+          <div class="eyebrow">Tracker Help Experience</div>
+          <h1>High-energy help for staying on top of the tracker.</h1>
+          <p>
+            This web view keeps the same tracker guidance, but wraps it in a brighter, more interactive experience so the
+            weekly workflow is faster to scan, easier to revisit, and clearer to teach.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#start-here">Launch the workflow</a>
+            <a class="button secondary" href="#troubleshooting">Jump to quick fixes</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Weekly rhythm</span>
+              <strong>Paste four exports, adjust Admin only when values change, then refresh what you need.</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Best review tabs</span>
+              <strong>Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Baseline</span>
+              <strong>Mirrors the tracker Help guidance while feeling closer to a polished product demo.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-demo">
+          <div class="demo-card">
+            <div class="demo-label">Tracker pulse</div>
+            <h2>The cleanest weekly loop</h2>
+            <p>Move in sequence and the workbook does the heavy lifting after the raw inputs land.</p>
+
+            <div class="workflow-stack">
+              <div class="workflow-item" data-step="1">
+                <strong>Build or upgrade once</strong>
+                <span>Only needed for a fresh copy or after replacing an older script.</span>
+              </div>
+              <div class="workflow-item" data-step="2">
+                <strong>Paste raw exports into the input tabs</strong>
+                <span>Scrum plus QTD, L30D, and L7D TTAM data all start at A5.</span>
+              </div>
+              <div class="workflow-item" data-step="3">
+                <strong>Refresh with intent</strong>
+                <span>Use the full rebuild after broad changes, or targeted actions when only one area moved.</span>
+              </div>
+              <div class="workflow-item" data-step="4">
+                <strong>Review the insight tabs</strong>
+                <span>Focus on pacing, performance, and weekly change detection before the next handoff.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-stats">
+            <div class="demo-stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Raw input tabs to refresh weekly</span>
+            </div>
+            <div class="demo-stat">
+              <span class="stat-value">2</span>
+              <span class="stat-label">Manual areas that matter most</span>
+            </div>
+            <div class="demo-stat">
+              <span class="stat-value">1</span>
+              <span class="stat-label">Quarter-end archive path</span>
+            </div>
+            <div class="demo-stat">
+              <span class="stat-value">Fast</span>
+              <span class="stat-label">Recovery flow when data looks off</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="toc">
+          <div class="toc-head">
+            <span>Navigator</span>
+            <h2>Move like a guided demo</h2>
+            <p>Use the sticky rail to jump sections, track scroll progress, and stay oriented as the page animates in.</p>
+          </div>
+
+          <div class="toc-meter" aria-hidden="true"><span id="toc-progress-bar"></span></div>
+
+          <nav>
+            <a href="#overview">Overview</a>
+            <a href="#start-here">Getting Started</a>
+            <a href="#tab-guide">Tab Guide</a>
+            <a href="#paste-data">What Gets Pasted Where</a>
+            <a href="#manual-updates">Manual Updates</a>
+            <a href="#refresh-actions">Refresh Actions</a>
+            <a href="#stays-clears">What Stays / What Clears</a>
+            <a href="#archive">Archive / Quarter Rollover</a>
+            <a href="#weekly-review">Weekly Review</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+            <a href="#definitions">Key Definitions</a>
+          </nav>
+
+          <div class="toc-note">
+            <strong>Shortcut worth remembering</strong>
+            If you changed multiple raw inputs, use <code>Refresh All Insights</code>. If you only changed one source, a targeted refresh keeps the flow lighter.
+          </div>
+        </aside>
+
+        <main class="content">
+          <section class="spotlight-band">
+            <div class="spotlight-band-grid">
+              <article class="spotlight-card">
+                <div class="spotlight-kicker">Build</div>
+                <strong>Set the workbook foundation once</strong>
+                <p>Fresh copies need a build. Older workbooks should run Upgrade Workbook once after a script replacement.</p>
+              </article>
+              <article class="spotlight-card">
+                <div class="spotlight-kicker">Paste</div>
+                <strong>Use the raw exports as your source of truth</strong>
+                <p>Scrum drives quarter-state visibility. TTAM drives QTD, L30D, and L7D comparisons.</p>
+              </article>
+              <article class="spotlight-card">
+                <div class="spotlight-kicker">Refresh</div>
+                <strong>Choose the lightest rebuild that fits</strong>
+                <p>Targeted refresh actions save time and avoid redrawing tabs you did not change.</p>
+              </article>
+              <article class="spotlight-card">
+                <div class="spotlight-kicker">Review</div>
+                <strong>Stay focused on the insight tabs</strong>
+                <p>The most valuable weekly readouts live in Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="overview" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Overview</div>
+                  <button class="hint" type="button" aria-label="Overview tip" data-tip="Use this page as a quick reference. It mirrors tracker guidance, but packages it with clearer hierarchy and faster navigation.">i</button>
+                </div>
+                <h2>What this tracker is for</h2>
+              </div>
+              <div class="badge-row">
+                <span class="badge auto">Optional web help</span>
+              </div>
+            </div>
+
+            <p class="section-lead">
+              This tracker keeps weekly Scrum changes, pacing, current-quarter account health, and TTAM performance in one
+              place. It is designed so the workbook does the heavy lifting after the raw exports are pasted.
+            </p>
+
+            <div class="callout">
+              <strong>The simplest mental model</strong>
+              Paste raw exports into the input tabs, update Admin or Budget Overrides only when something truly needs a
+              manual value, then refresh the views you want to review.
+            </div>
+
+            <div class="pill-row">
+              <span class="soft-pill">Scrum drives current-quarter spend and campaign status</span>
+              <span class="soft-pill">TTAM drives L7D, L30D, and QTD performance comparisons</span>
+              <span class="soft-pill">Admin stores account details, quarter goal, and Total Call</span>
+              <span class="soft-pill">Budget Overrides is only for exceptions</span>
+            </div>
+          </section>
+
+          <section class="section" id="start-here" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Start Here</div>
+                  <button class="hint" type="button" aria-label="Getting started tip" data-tip="This sequence is the safest path. If the workbook state feels uncertain, return to this order instead of jumping between tabs.">i</button>
+                </div>
+                <h2>Getting started in the right order</h2>
+              </div>
+            </div>
+
+            <ol class="steps">
+              <li>Build the workbook once if this is a fresh copy.</li>
+              <li>If you replaced an older tracker script with a newer one, run <strong>Upgrade Workbook</strong> once before continuing.</li>
+              <li>Paste the latest weekly Scrum export into <strong>Scrum Input</strong> starting at <strong>A5</strong>.</li>
+              <li>Paste the latest TTAM exports into <strong>QTD Input</strong>, <strong>L30D Input</strong>, and <strong>L7D Input</strong> starting at <strong>A5</strong>.</li>
+              <li>Update <strong>Current Quarter Goal</strong> and <strong>Total Call</strong> in <strong>Admin</strong> when they change. Total Call does not come from pasted Scrum data.</li>
+              <li>Use <strong>Budget Overrides</strong> only when the Scrum budget should not be used as-is for quarter pacing.</li>
+              <li>Run <strong>Refresh All Insights</strong> after multiple updates, or use a targeted refresh when you only changed one thing.</li>
+              <li>Review <strong>Current Quarter Info</strong>, <strong>Pacing</strong>, <strong>Performance</strong>, and <strong>Weekly Scrum Changes</strong>.</li>
+            </ol>
+
+            <div class="callout warn">
+              <strong>Keep it simple</strong>
+              Most weeks, the only tabs you need to touch are the four raw input tabs plus Admin if a goal or Total Call changed.
+            </div>
+          </section>
+
+          <section class="section" id="tab-guide" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Tab Guide</div>
+                  <button class="hint" type="button" aria-label="Tab guide tip" data-tip="The colored badges separate automatic outputs from manual control surfaces, so you can instantly see where the workbook expects hands-on input.">i</button>
+                </div>
+                <h2>What each tab does</h2>
+              </div>
+            </div>
+
+            <div class="grid three">
+              <article class="card">
+                <div class="meta-row"><span class="badge auto">Automatic</span></div>
+                <h3>Current Quarter Info</h3>
+                <p>Top-level account, brand, and BU view for the quarter. This is where to review Total Call vs booked budget, spend, DRR, credits, and pacing ratios.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge auto">Automatic</span></div>
+                <h3>Pacing</h3>
+                <p>Campaign-by-campaign pacing view for the current quarter. Review effective budget used, spend, credits, remaining budget, suggested daily spend, and DRR comparisons here.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge auto">Automatic</span></div>
+                <h3>Performance</h3>
+                <p>Brand and campaign performance comparison across QTD, L30D, and L7D. Use it after updating the TTAM input tabs.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge auto">Automatic</span></div>
+                <h3>Weekly Scrum Changes</h3>
+                <p>Week-over-week Scrum view. Review the portfolio snapshot, credits, recent starts, recent endings, pauses, DRR changes, and budget changes.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Budget Overrides</h3>
+                <p>Campaign-level budget adjustments for the current quarter. Only use this when the Scrum budget should not be used directly for pacing.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Admin</h3>
+                <p>Account details, Current Quarter Goal, Total Call, BU, Business Center ID, and notes. Brand, account name, and advertiser details fill in from Scrum when available.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge reference">Saved for reference</span></div>
+                <h3>Call History</h3>
+                <p>Keeps past manual Total Call updates by account so you can look back without losing prior entries.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">Paste data</span></div>
+                <h3>Scrum Input</h3>
+                <p>Latest weekly Scrum export. Replace this tab each week. Credits is optional and rolls up automatically when present.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">Paste data</span></div>
+                <h3>QTD / L30D / L7D Input</h3>
+                <p>TTAM exports for quarter-to-date, last 30 days, and last 7 days. These drive the comparison views in Performance and the DRR comparison logic elsewhere.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="paste-data" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Paste Data</div>
+                  <button class="hint" type="button" aria-label="Paste data tip" data-tip="Starting at A5 matters because the tracker expects room above the pasted export for the workbook's structure and controls.">i</button>
+                </div>
+                <h2>What gets pasted where</h2>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">Scrum Input</span></div>
+                <h3>Weekly Scrum export</h3>
+                <p>Paste the export as-is with headers starting at A5. The tracker will try to ignore totals rows, repeated headers, blank rows, and extra columns where it can.</p>
+                <div class="callout">
+                  <strong>Optional field worth keeping</strong>
+                  If the export includes <strong>Credits</strong>, they will roll up into Pacing, Current Quarter Info, and Weekly Scrum Changes automatically.
+                </div>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">QTD Input</span></div>
+                <h3>Quarter-to-date TTAM export</h3>
+                <p>Paste the raw export with headers starting at A5. Required TTAM headers are <strong>Campaign ID</strong> and <strong>Cost</strong>.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">L30D Input</span></div>
+                <h3>Last 30 days TTAM export</h3>
+                <p>Paste the raw export with headers starting at A5. Extra columns are fine as long as the required headers are present.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">L7D Input</span></div>
+                <h3>Last 7 days TTAM export</h3>
+                <p>Paste the raw export with headers starting at A5. This data feeds current short-term pace and recent performance comparisons.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="manual-updates" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Manual Areas</div>
+                  <button class="hint" type="button" aria-label="Manual updates tip" data-tip="Manual edits should stay concentrated in Admin and Budget Overrides. Keeping that boundary sharp helps protect the automated views.">i</button>
+                </div>
+                <h2>Where manual updates belong</h2>
+              </div>
+            </div>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Admin</strong>
+                <span>Update Current Quarter Goal, Total Call, BU, BLS, NCS, Business Center ID, and notes here. This is also where account details are kept across refreshes.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Budget Overrides</strong>
+                <span>Use Manual Override Budget and Notes only when the Scrum budget should not be used as-is for pacing.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Call History</strong>
+                <span>You do not type here. It keeps past Total Call changes so you can review them later.</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Total Call rule</strong>
+              Total Call is always a manual value. It should be updated in Admin when it changes during the quarter.
+            </div>
+          </section>
+
+          <section class="section" id="refresh-actions" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Refresh Actions</div>
+                  <button class="hint" type="button" aria-label="Refresh tip" data-tip="The refresh menu is more modular now. Input-specific actions clean the data source first, then you choose which output tabs to redraw.">i</button>
+                </div>
+                <h2>What each refresh does</h2>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <article class="card">
+                <h3>Refresh All Insights</h3>
+                <p>Use this when you updated more than one raw input tab, or when you want to rebuild the whole workbook view together.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Scrum / QTD / L30D / L7D Only</h3>
+                <p>Use these when you only changed one raw input tab and want to save and normalize that input without redrawing the other output tabs yet.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Performance Only</h3>
+                <p>Use this when the TTAM data is already current and you only want to redraw the Performance tab.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Current Quarter Info Only</h3>
+                <p>Use this when the normalized data is current and you only want to redraw the Current Quarter Info tab.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Pacing Only</h3>
+                <p>Use this when the normalized data is current and you only want to redraw the Pacing tab.</p>
+              </article>
+            </div>
+
+            <div class="callout warn">
+              <strong>Important</strong>
+              The input-specific "only" refresh actions no longer redraw every output tab. They update that input cleanly, then let you choose which output view to rebuild next.
+            </div>
+          </section>
+
+          <section class="section" id="stays-clears" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Save vs Clear</div>
+                  <button class="hint" type="button" aria-label="Save versus clear tip" data-tip="This is the best section to check before clearing anything. It shows which history survives refreshes and which actions truly reset current inputs.">i</button>
+                </div>
+                <h2>What stays and what clears</h2>
+              </div>
+            </div>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Refresh actions</strong>
+                <span>Rebuild views from the current data. Saved Scrum history, Call History, Admin details, and Budget Overrides stay in place.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Clear Scrum Input</strong>
+                <span>Clears only the current Scrum Input tab. Saved Scrum history stays for reference.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Clear All Input Tabs</strong>
+                <span>Clears Scrum Input, QTD Input, L30D Input, and L7D Input. Admin, Budget Overrides, saved history, and archive tabs stay.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Clear Manual Inputs</strong>
+                <span>Clears manual-only account rows plus manual fields in Admin and Budget Overrides. Current Quarter Goal, saved history, and Scrum-discovered account rows stay.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="archive" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Archive</div>
+                  <button class="hint" type="button" aria-label="Archive tip" data-tip="Archive is the quarter-end move. It preserves the finished quarter before clearing quarter-specific working areas for the next cycle.">i</button>
+                </div>
+                <h2>Archive Current Quarter</h2>
+              </div>
+            </div>
+
+            <p class="section-lead">
+              Archive Current Quarter saves a quarter summary for reference before the workbook is prepared for the next quarter.
+            </p>
+
+            <ol class="steps">
+              <li>A quarter summary snapshot is saved into a quarter-labeled archive tab.</li>
+              <li>The raw input tabs and quarter-specific manual entries are cleared so the workbook is ready for the next quarter.</li>
+              <li>Saved Scrum history and Call History stay in the workbook for reference.</li>
+            </ol>
+
+            <div class="callout">
+              <strong>Use it when the quarter is complete</strong>
+              This is the quarter-end reset path. It is meant to preserve the finished quarter before the workbook is reused.
+            </div>
+          </section>
+
+          <section class="section" id="weekly-review" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Review Routine</div>
+                  <button class="hint" type="button" aria-label="Weekly review tip" data-tip="If time is tight, start with Current Quarter Info and Pacing first. Those usually surface the biggest weekly pacing and budget questions quickest.">i</button>
+                </div>
+                <h2>What to review each week</h2>
+              </div>
+            </div>
+
+            <ul class="plain-list">
+              <li><strong>Current Quarter Info:</strong> review Total Call vs booked budget, spend, credits, DRR comparisons, and objective mix.</li>
+              <li><strong>Pacing:</strong> review campaign pacing, spend, credits, effective budgets, suggested daily spend, and pacing status.</li>
+              <li><strong>Weekly Scrum Changes:</strong> review the portfolio snapshot, credits, recent starts, recent endings, pauses, DRR changes, and budget changes.</li>
+              <li><strong>Budget Overrides:</strong> review quarter-boundary campaigns and anything missing a manual override where one is needed.</li>
+              <li><strong>Admin:</strong> review whenever account details, quarter goal, or Total Call values change.</li>
+            </ul>
+          </section>
+
+          <section class="section" id="troubleshooting" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Troubleshooting</div>
+                  <button class="hint" type="button" aria-label="Troubleshooting tip" data-tip="These accordions are meant for fast scanning. Open the symptom that matches what you see instead of rereading the whole page.">i</button>
+                </div>
+                <h2>Common issues and quick fixes</h2>
+              </div>
+            </div>
+
+            <details open>
+              <summary>Could not detect a valid header row</summary>
+              <div class="details-body">
+                The pasted file usually does not include the expected headers. Re-export the file with headers included, then paste again.
+              </div>
+            </details>
+
+            <details>
+              <summary>Missing required header groups</summary>
+              <div class="details-body">
+                The export is missing a required field. TTAM exports need <strong>Campaign ID</strong> and <strong>Cost</strong>. Re-export with the missing field included.
+              </div>
+            </details>
+
+            <details>
+              <summary>No data rows were detected</summary>
+              <div class="details-body">
+                You may have pasted headers only, or the rows below the header are totals rows, repeated headers, or blank rows.
+              </div>
+            </details>
+
+            <details>
+              <summary>Performance looks blank</summary>
+              <div class="details-body">
+                One or more TTAM tabs is missing or invalid. Validate the inputs, fix the missing field, then refresh the matching dataset or run Refresh All Insights.
+              </div>
+            </details>
+
+            <details>
+              <summary>Pacing looks blank</summary>
+              <div class="details-body">
+                Scrum Input is missing or invalid. Paste the latest Scrum data, then run Refresh Pacing Only or Refresh All Insights.
+              </div>
+            </details>
+
+            <details>
+              <summary>I replaced the tracker script with a newer version</summary>
+              <div class="details-body">
+                Run <strong>Upgrade Workbook</strong> once before continuing. This is the safe path for older workbook layouts that need to move inputs into the current structure.
+              </div>
+            </details>
+
+            <div class="footer-note">
+              Fastest recovery order: validate inputs, recreate missing tabs if needed, upgrade workbook if the script version changed, then refresh again.
+            </div>
+          </section>
+
+          <section class="section" id="definitions" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Definitions</div>
+                  <button class="hint" type="button" aria-label="Definitions tip" data-tip="These plain-language definitions are useful when onboarding someone new or clarifying tracker terminology during review sessions.">i</button>
+                </div>
+                <h2>Key concepts in plain language</h2>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <article class="card">
+                <h3>Current Quarter Goal</h3>
+                <p>The quarter-level target you want the business to reach. This is maintained manually in Admin.</p>
+              </article>
+              <article class="card">
+                <h3>Total Call</h3>
+                <p>The current account-level call for the quarter. This is manual and does not come from pasted Scrum data.</p>
+              </article>
+              <article class="card">
+                <h3>Budget Override</h3>
+                <p>A manual budget used when the raw Scrum budget should not be used directly for quarter pacing.</p>
+              </article>
+              <article class="card">
+                <h3>Quarter Boundary Campaign</h3>
+                <p>A campaign that crosses the quarter boundary and still has recent spend, so it may need special pacing treatment.</p>
+              </article>
+              <article class="card">
+                <h3>DRR</h3>
+                <p>Daily run rate. The tracker compares recent DRR to longer windows so it is easier to see if pacing is speeding up, slowing down, or holding steady.</p>
+              </article>
+              <article class="card">
+                <h3>Credits</h3>
+                <p>If Credits is present in the Scrum export, the tracker rolls it up into the quarter views automatically.</p>
+              </article>
+              <article class="card">
+                <h3>Objective Mix</h3>
+                <p>A compact account-level summary showing what share of activity is using each objective or product type.</p>
+              </article>
+              <article class="card">
+                <h3>Call History</h3>
+                <p>A saved record of manual Total Call changes over time so prior values are still available for reference.</p>
+              </article>
+            </div>
+
+            <a class="back-to-top" href="#top">Back to top</a>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        var root = document.documentElement;
+        var hero = document.querySelector('.hero');
+        var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+        var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+        var hints = Array.prototype.slice.call(document.querySelectorAll('.hint'));
+        var pageProgress = document.getElementById('page-progress-bar');
+        var tocProgress = document.getElementById('toc-progress-bar');
+
+        function setActive(id) {
+          links.forEach(function(link) {
+            var isActive = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        function updateScrollProgress() {
+          var scrollTop = window.scrollY || window.pageYOffset;
+          var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = scrollable > 0 ? Math.min(scrollTop / scrollable, 1) : 0;
+          var width = String(ratio * 100) + '%';
+          if (pageProgress) pageProgress.style.width = width;
+          if (tocProgress) tocProgress.style.width = width;
+        }
+
+        function revealVisible(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              setActive(entry.target.id);
+            }
+          });
+        }
+
+        if ('IntersectionObserver' in window) {
+          var sectionObserver = new IntersectionObserver(revealVisible, {
+            rootMargin: '-18% 0px -56% 0px',
+            threshold: 0.08
+          });
+
+          sections.forEach(function(section) {
+            sectionObserver.observe(section);
+          });
+        } else {
+          sections.forEach(function(section) {
+            section.classList.add('is-visible');
+          });
+          if (sections[0]) setActive(sections[0].id);
+        }
+
+        links.forEach(function(link) {
+          link.addEventListener('click', function() {
+            setActive(link.getAttribute('href').slice(1));
+          });
+        });
+
+        function closeHints(except) {
+          hints.forEach(function(hint) {
+            if (hint !== except) hint.classList.remove('is-open');
+          });
+        }
+
+        hints.forEach(function(hint) {
+          hint.addEventListener('click', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            var shouldOpen = !hint.classList.contains('is-open');
+            closeHints(shouldOpen ? hint : null);
+            hint.classList.toggle('is-open', shouldOpen);
+          });
+        });
+
+        document.addEventListener('click', function() {
+          closeHints(null);
+        });
+
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') closeHints(null);
+        });
+
+        updateScrollProgress();
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        window.addEventListener('resize', updateScrollProgress);
+
+        if (hero) {
+          hero.addEventListener('pointermove', function(event) {
+            var bounds = hero.getBoundingClientRect();
+            var x = ((event.clientX - bounds.left) / bounds.width) * 100;
+            var y = ((event.clientY - bounds.top) / bounds.height) * 100;
+            root.style.setProperty('--pointer-x', x + '%');
+            root.style.setProperty('--pointer-y', y + '%');
+          });
+
+          hero.addEventListener('pointerleave', function() {
+            root.style.setProperty('--pointer-x', '80%');
+            root.style.setProperty('--pointer-y', '18%');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
