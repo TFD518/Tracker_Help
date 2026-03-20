@@ -73,6 +73,17 @@
         color: inherit;
       }
 
+      .source-link {
+        color: var(--teal-deep);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
+      }
+
+      .source-link:hover {
+        color: var(--pink);
+      }
+
       code {
         padding: 0 0.28em;
         border-radius: 0.45em;
@@ -198,7 +209,7 @@
 
       .hero h1 {
         margin-top: 18px;
-        max-width: 11ch;
+        max-width: 14ch;
         font: 800 clamp(3rem, 6vw, 5.6rem)/0.96 "Poppins", "Segoe UI", sans-serif;
       }
 
@@ -1145,30 +1156,30 @@
     <div class="page">
       <header class="hero" id="top">
         <div class="hero-copy">
-          <div class="eyebrow">Help</div>
-          <h1>CSM Scrum and Performance Tracker</h1>
+          <div class="eyebrow">Optional Guide</div>
+          <h1>CSM Scrum and Performance Tracker Help</h1>
           <p>
-            Use this page to set up the workbook, paste weekly exports, update the correct manual fields, and run the
-            right refresh actions.
+            This page is a single-page version of the tracker documentation. It can be linked from the current Help tab as
+            an alternate reading experience, while the Sheets Help tab stays in place.
           </p>
 
           <div class="hero-actions">
-            <a class="button primary" href="#start-here">How to Use</a>
-            <a class="button secondary" href="#troubleshooting">Troubleshooting</a>
+            <a class="button primary" href="#start-here">Start Here</a>
+            <a class="button secondary" href="#setup-sources">Required Sources</a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric">
-              <span class="metric-label">Weekly update</span>
-              <strong>Paste Scrum, QTD, L30D, and L7D exports, then refresh the views you want to review.</strong>
+              <span class="metric-label">First-time setup</span>
+              <strong>Open the TTAM Demo Account and the Aeolus pull, then confirm the required exports are available.</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Weekly use</span>
+              <strong>Paste Scrum, QTD, L30D, and L7D data, then refresh the tracker and review the output tabs.</strong>
             </div>
             <div class="metric">
               <span class="metric-label">Manual tabs</span>
-              <strong>Use Admin and Budget Overrides only when a manual value needs to change.</strong>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Review tabs</span>
-              <strong>Start with Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</strong>
+              <strong>Use Budget Overrides, Account Calls, and Admin only when a manual value needs to change.</strong>
             </div>
           </div>
         </div>
@@ -1176,45 +1187,45 @@
         <div class="hero-demo">
           <div class="demo-card">
             <div class="demo-label">Quick Start</div>
-            <h2>How to Use</h2>
-            <p>Follow this order when you update the workbook.</p>
+            <h2>Start Here</h2>
+            <p>Use this order for a normal tracker update.</p>
 
             <div class="workflow-stack">
               <div class="workflow-item" data-step="1">
-                <strong>Build or upgrade the workbook if needed</strong>
-                <span>Do this for a new copy or after replacing an older tracker script.</span>
+                <strong>Open the required sources</strong>
+                <span>Use the TTAM Demo Account for performance data and Aeolus for Scrum data.</span>
               </div>
               <div class="workflow-item" data-step="2">
-                <strong>Paste the input data</strong>
+                <strong>Paste the exports into the tracker</strong>
                 <span>Scrum, QTD, L30D, and L7D all start at A5.</span>
               </div>
               <div class="workflow-item" data-step="3">
-                <strong>Update manual tabs only when needed</strong>
-                <span>Use Admin for account-level fields and Budget Overrides for quarter-specific budget corrections.</span>
+                <strong>Update manual areas only when needed</strong>
+                <span>Review Manual Overrides, Account Calls, and Admin when quarter values change.</span>
               </div>
               <div class="workflow-item" data-step="4">
                 <strong>Refresh and review</strong>
-                <span>Run the matching refresh action, then review the main output tabs.</span>
+                <span>Rebuild the views you need, then review Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</span>
               </div>
             </div>
           </div>
 
           <div class="demo-stats">
             <div class="demo-stat">
-              <span class="stat-value">4</span>
-              <span class="stat-label">Input tabs updated weekly</span>
-            </div>
-            <div class="demo-stat">
               <span class="stat-value">2</span>
-              <span class="stat-label">Manual tabs to review when values change</span>
+              <span class="stat-label">Required source links</span>
             </div>
             <div class="demo-stat">
-              <span class="stat-value">1</span>
-              <span class="stat-label">Archive path for quarter rollover</span>
+              <span class="stat-value">4</span>
+              <span class="stat-label">Main input tabs updated each week</span>
             </div>
             <div class="demo-stat">
               <span class="stat-value">A5</span>
               <span class="stat-label">Paste starting row for all raw exports</span>
+            </div>
+            <div class="demo-stat">
+              <span class="stat-value">1</span>
+              <span class="stat-label">Current Help tab stays in place</span>
             </div>
           </div>
         </div>
@@ -1232,24 +1243,24 @@
 
           <nav>
             <a href="#overview">Overview</a>
-            <a href="#start-here">How to Use</a>
-            <a href="#tab-guide">Tabs</a>
-            <a href="#paste-data">Input Tabs</a>
-            <a href="#manual-tabs">Manual Tabs</a>
-            <a href="#admin-tab-help">Admin Tab</a>
-            <a href="#budget-overrides-help">Budget Overrides</a>
-            <a href="#refresh-actions">Refresh Actions</a>
-            <a href="#stays-clears">What Stays / What Clears</a>
+            <a href="#start-here">Start Here</a>
+            <a href="#setup-sources">Setup and Required Sources</a>
+            <a href="#weekly-use">How to Use the Tracker Each Week</a>
+            <a href="#tab-guide">Tab-by-Tab Guide</a>
+            <a href="#automatic-manual">What Is Automatic vs Manual</a>
+            <a href="#performance-inputs">Performance Inputs</a>
+            <a href="#scrum-inputs">Scrum Inputs</a>
+            <a href="#manual-overrides">Manual Overrides</a>
+            <a href="#account-calls">Account Calls</a>
+            <a href="#admin">Admin</a>
             <a href="#archive">Archive / Quarter Rollover</a>
-            <a href="#weekly-review">Weekly Review</a>
-            <a href="#troubleshooting">Troubleshooting</a>
-            <a href="#definitions">Key Concepts</a>
+            <a href="#refresh-actions">Refresh Actions</a>
+            <a href="#troubleshooting">Troubleshooting / Common Mistakes</a>
           </nav>
 
           <div class="toc-note">
             <strong>Quick rule</strong>
-            If you changed more than one input tab, use <code>Refresh All Insights</code>. If you only changed one source,
-            use the matching targeted refresh first.
+            Use <code>Refresh All Insights</code> after multiple input changes. Use a targeted refresh when only one source changed.
           </div>
         </aside>
 
@@ -1257,24 +1268,24 @@
           <section class="spotlight-band">
             <div class="spotlight-band-grid">
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Set Up</div>
-                <strong>Build once or run Upgrade Workbook when the script changes</strong>
-                <p>This keeps the workbook structure aligned with the current tracker version.</p>
+                <div class="spotlight-kicker">Overview</div>
+                <strong>This guide is optional</strong>
+                <p>It is a cleaner single-page view of the tracker help, not a replacement for the current Help tab.</p>
               </article>
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Input Tabs</div>
-                <strong>Paste Scrum, QTD, L30D, and L7D at A5</strong>
-                <p>The tracker uses these raw exports to update the main views.</p>
+                <div class="spotlight-kicker">Sources</div>
+                <strong>Two source links drive setup</strong>
+                <p>Use the TTAM Demo Account for performance exports and Aeolus for Scrum exports.</p>
               </article>
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Manual Tabs</div>
-                <strong>Use Admin and Budget Overrides with intent</strong>
-                <p>Admin holds account-level fields. Budget Overrides is for quarter-specific budget corrections.</p>
+                <div class="spotlight-kicker">Weekly Use</div>
+                <strong>Paste first, then refresh</strong>
+                <p>Keep the workflow simple: update sources, paste raw data, refresh, then review the output tabs.</p>
               </article>
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Review</div>
-                <strong>Focus on the main output tabs after refresh</strong>
-                <p>Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes carry most weekly review work.</p>
+                <div class="spotlight-kicker">Manual Areas</div>
+                <strong>Only touch manual tabs when values change</strong>
+                <p>Budget Overrides, Account Calls, and Admin should only change when the quarter data needs it.</p>
               </article>
             </div>
           </section>
@@ -1284,31 +1295,30 @@
               <div>
                 <div class="section-topline">
                   <div class="section-kicker">Overview</div>
-                  <button class="hint" type="button" aria-label="Overview tip" data-tip="Use this page when you need to confirm where data goes, which tab to update, or which refresh action to run.">i</button>
+                  <button class="hint" type="button" aria-label="Overview tip" data-tip="Use this page when you want a faster way to scan the tracker documentation and jump directly to setup, inputs, or troubleshooting.">i</button>
                 </div>
-                <h2>What this tracker does</h2>
+                <h2>What this guide is for</h2>
               </div>
               <div class="badge-row">
-                <span class="badge auto">Reference</span>
+                <span class="badge auto">Optional</span>
               </div>
             </div>
 
             <p class="section-lead">
-              This tracker combines weekly Scrum changes, current-quarter pacing, and TTAM performance in one workbook. After
-              the raw exports are pasted, the output tabs update from that data.
+              This guide is a lightweight single-page version of the tracker documentation. It is meant to be easier to read
+              and navigate than a spreadsheet help tab, while still staying practical and action-oriented.
             </p>
 
             <div class="callout">
-              <strong>Working rule</strong>
-              Paste the raw exports, update Admin or Budget Overrides only when a manual value needs to change, then refresh
-              the views you want to review.
+              <strong>Important</strong>
+              This guide is an alternate help experience only. The current Help tab in Sheets remains in place.
             </div>
 
             <div class="pill-row">
-              <span class="soft-pill">Scrum updates current-quarter spend and campaign status</span>
-              <span class="soft-pill">TTAM updates QTD, L30D, and L7D performance views</span>
-              <span class="soft-pill">Admin stores account-level manual fields</span>
-              <span class="soft-pill">Budget Overrides corrects quarter-specific budgets when needed</span>
+              <span class="soft-pill">Use TTAM for Performance tab inputs</span>
+              <span class="soft-pill">Use Aeolus for Scrum inputs</span>
+              <span class="soft-pill">Paste all raw exports starting at A5</span>
+              <span class="soft-pill">Keep manual updates focused and intentional</span>
             </div>
           </section>
 
@@ -1316,27 +1326,114 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">How to Use</div>
-                  <button class="hint" type="button" aria-label="How to use tip" data-tip="If the workbook state is unclear, return to this order. It is the safest path for a normal weekly update.">i</button>
+                  <div class="section-kicker">Start Here</div>
+                  <button class="hint" type="button" aria-label="Start here tip" data-tip="If you are unsure where to begin, use this order first. It covers setup, inputs, manual checks, and refresh.">i</button>
                 </div>
-                <h2>Update order</h2>
+                <h2>First steps for a new or updated workbook</h2>
               </div>
             </div>
 
             <ol class="steps">
-              <li>Build the workbook once if this is a fresh copy.</li>
-              <li>If you replaced an older tracker script with a newer one, run <strong>Upgrade Workbook</strong> once before continuing.</li>
-              <li>Paste the latest weekly Scrum export into <strong>Scrum Input</strong> starting at <strong>A5</strong>.</li>
-              <li>Paste the latest TTAM exports into <strong>QTD Input</strong>, <strong>L30D Input</strong>, and <strong>L7D Input</strong> starting at <strong>A5</strong>.</li>
-              <li>Update <strong>Current Quarter Goal</strong> and <strong>Total Call</strong> in <strong>Admin</strong> when they change.</li>
-              <li>Use <strong>Budget Overrides</strong> only when the Scrum budget should not be used directly for the current quarter.</li>
-              <li>Run <strong>Refresh All Insights</strong> after multiple updates, or use a targeted refresh when you only changed one input source.</li>
-              <li>Review <strong>Current Quarter Info</strong>, <strong>Pacing</strong>, <strong>Performance</strong>, and <strong>Weekly Scrum Changes</strong>.</li>
+              <li>Open the <strong>TTAM Demo Account</strong> and confirm you can export <strong>L7D</strong>, <strong>L30D</strong>, and <strong>QTD</strong> data.</li>
+              <li>Open the <strong>Aeolus Pull (Scrum)</strong> and set the filters for the current quarter before exporting.</li>
+              <li>Build the workbook once if this is a fresh copy. If you replaced an older tracker script, run <strong>Upgrade Workbook</strong> once.</li>
+              <li>Paste Scrum into <strong>Scrum Input</strong> and paste TTAM exports into <strong>QTD Input</strong>, <strong>L30D Input</strong>, and <strong>L7D Input</strong>.</li>
+              <li>Review <strong>Manual Overrides</strong>, <strong>Account Calls</strong>, and <strong>Admin</strong> only if a manual value changed.</li>
+              <li>Run <strong>Refresh All Insights</strong> and review the main output tabs.</li>
             </ol>
 
             <div class="callout warn">
-              <strong>Most weeks</strong>
-              The main work is updating the four input tabs and checking Admin only if a goal or Total Call value changed.
+              <strong>Do not export both spend fields</strong>
+              In the Aeolus export, choose either <strong>Net Spend (credits removed)</strong> or <strong>Total Spend</strong> as your source of truth. Do not include both.
+            </div>
+          </section>
+
+          <section class="section" id="setup-sources" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Setup and Required Sources</div>
+                  <button class="hint" type="button" aria-label="Required sources tip" data-tip="These are the two source systems the tracker depends on. TTAM feeds performance views and Aeolus feeds the Scrum views.">i</button>
+                </div>
+                <h2>Open these sources before you start</h2>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">TTAM Demo Account</span></div>
+                <h3>Performance source</h3>
+                <p>
+                  <a class="source-link" href="https://ads.tiktok.com/i18n/reporting/pivot/table/create?btm_ppre=a05919.b73431.c0.d0&btm_pre=a05919.b41061.c9361.d72122&page_show_id=40db7e40-8771-466a-933e-f8a30be8c2f0&aadvid=1631498159297541" target="_blank" rel="noreferrer">Open TTAM Demo Account</a>
+                </p>
+                <p>This source is needed for the <strong>Performance</strong> tab. Export <strong>L7D</strong>, <strong>L30D</strong>, and <strong>QTD</strong> data. Every export must include <strong>Cost</strong> and <strong>Campaign ID</strong>.</p>
+                <details>
+                  <summary>Recommended TTAM export fields</summary>
+                  <div class="details-body">
+                    <ul class="plain-list">
+                      <li>Budget</li>
+                      <li>Objective</li>
+                      <li>Spend</li>
+                      <li>CPM</li>
+                      <li>CPC</li>
+                      <li>CTR</li>
+                      <li>CTR All</li>
+                      <li>6s VTR</li>
+                      <li>Impressions</li>
+                      <li>Clicks</li>
+                      <li>Video Views</li>
+                      <li>Reach</li>
+                    </ul>
+                  </div>
+                </details>
+                <div class="callout">
+                  <strong>Flexible metrics</strong>
+                  Feel free to add additional metrics. They will dynamically ingest into the tracker as long as they are pasted with a header.
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="meta-row"><span class="badge paste">Aeolus Pull (Scrum)</span></div>
+                <h3>Scrum source</h3>
+                <p>
+                  <a class="source-link" href="https://mmm.tiktok-row.net/analytics/biportal/dashboard/detail/26989?sheetId=62949" target="_blank" rel="noreferrer">Open Aeolus Pull</a>
+                </p>
+                <p>This source is used for <strong>Scrum Input</strong> and the current-quarter views that depend on it.</p>
+                <ul class="plain-list">
+                  <li><strong>Date:</strong> This Quarter</li>
+                  <li><strong>BPM:</strong> all BPMs you are currently linked to</li>
+                  <li><strong>Hide Zero Spend:</strong> Yes</li>
+                </ul>
+                <div class="callout warn">
+                  <strong>Spend source rule</strong>
+                  Select either <strong>Net Spend (credits removed)</strong> or <strong>Total Spend</strong> as your source of truth. Do not include both in the export.
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="weekly-use" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">How to Use the Tracker Each Week</div>
+                </div>
+                <h2>Weekly update flow</h2>
+              </div>
+            </div>
+
+            <ol class="steps">
+              <li>Export <strong>QTD</strong>, <strong>L30D</strong>, and <strong>L7D</strong> from the TTAM Demo Account.</li>
+              <li>Export the current-quarter Scrum pull from Aeolus using the agreed filters and columns.</li>
+              <li>Paste all four exports into the matching input tabs starting at <strong>A5</strong>.</li>
+              <li>Check <strong>Manual Overrides</strong> for quarter-boundary campaigns and review <strong>Account Calls</strong> and <strong>Admin</strong> only if values changed.</li>
+              <li>Run the correct refresh action. Use <strong>Refresh All Insights</strong> after broader updates.</li>
+              <li>Review <strong>Current Quarter Info</strong>, <strong>Pacing</strong>, <strong>Performance</strong>, and <strong>Weekly Scrum Changes</strong>.</li>
+            </ol>
+
+            <div class="callout">
+              <strong>Keep the weekly loop simple</strong>
+              Most weeks, the tracker update is just new exports, a quick manual check, and the right refresh action.
             </div>
           </section>
 
@@ -1344,9 +1441,9 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Tabs</div>
+                  <div class="section-kicker">Tab-by-Tab Guide</div>
                 </div>
-                <h2>What each tab does</h2>
+                <h2>What each tab is for</h2>
               </div>
             </div>
 
@@ -1354,135 +1451,324 @@
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Current Quarter Info</h3>
-                <p>Account, brand, and BU view for the current quarter. Review Total Call, booked budget, spend, credits, and pacing here.</p>
+                <p>Top-level account, brand, and BU view for the quarter. Use it to review spend, pacing, budget, and account-level status.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Pacing</h3>
-                <p>Campaign-by-campaign pacing view for the current quarter. Review effective budget, spend, remaining budget, suggested daily spend, and pacing status here.</p>
+                <p>Campaign-by-campaign pacing view for the current quarter. Review remaining budget, suggested daily spend, and pacing status here.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Performance</h3>
-                <p>Brand and campaign performance comparison across QTD, L30D, and L7D. Use it after updating the TTAM input tabs.</p>
+                <p>Brand and campaign performance across QTD, L30D, and L7D. This tab depends on the TTAM exports.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Weekly Scrum Changes</h3>
-                <p>Week-over-week Scrum view. Review recent starts, endings, pauses, budget changes, and status changes.</p>
-              </article>
-              <article class="card">
-                <div class="meta-row"><span class="badge manual">Manual</span></div>
-                <h3>Budget Overrides</h3>
-                <p>Campaign-level budget corrections for the current quarter. Use this only when the Scrum budget should not be used directly for pacing.</p>
-              </article>
-              <article class="card">
-                <div class="meta-row"><span class="badge manual">Manual</span></div>
-                <h3>Admin</h3>
-                <p>Account details, Current Quarter Goal, Total Call, BU, Business Center ID, and notes. This tab keeps the main manual account fields.</p>
-              </article>
-              <article class="card">
-                <div class="meta-row"><span class="badge reference">Saved for reference</span></div>
-                <h3>Call History</h3>
-                <p>Keeps past manual Total Call updates by account so you can look back without losing prior entries.</p>
+                <p>Week-over-week Scrum view for recent starts, endings, pauses, budget changes, and status changes.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge paste">Paste data</span></div>
                 <h3>Scrum Input</h3>
-                <p>Latest weekly Scrum export. Replace this tab each week. If Credits is present, it will roll into the output views automatically.</p>
+                <p>Paste the latest Aeolus export here starting at A5.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge paste">Paste data</span></div>
                 <h3>QTD / L30D / L7D Input</h3>
-                <p>TTAM exports for quarter-to-date, last 30 days, and last 7 days. These drive the Performance tab and related recent trend checks.</p>
+                <p>Paste TTAM performance exports here starting at A5.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Manual Overrides</h3>
+                <p>Use this area when the Scrum budget should not be used directly for the current quarter.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Account Calls</h3>
+                <p>Use this area for manual account call updates and to keep the quarter call current.</p>
+              </article>
+              <article class="card">
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Admin</h3>
+                <p>Use this tab for account-level setup fields, Current Quarter Goal, and other manual account details.</p>
               </article>
             </div>
           </section>
 
-          <section class="section" id="paste-data" data-section>
+          <section class="section" id="automatic-manual" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Input Tabs</div>
-                  <button class="hint" type="button" aria-label="Input tab tip" data-tip="All raw exports start at A5 so the workbook can preserve the rows above the paste area.">i</button>
+                  <div class="section-kicker">What Is Automatic vs Manual</div>
                 </div>
-                <h2>What gets pasted where</h2>
+                <h2>What the tracker updates for you and what it expects from you</h2>
               </div>
             </div>
 
-            <div class="grid two">
+            <div class="grid three">
               <article class="card">
-                <div class="meta-row"><span class="badge paste">Scrum Input</span></div>
-                <h3>Weekly Scrum export</h3>
-                <p>Paste the export as-is with headers starting at A5. The tracker ignores totals rows, repeated headers, blank rows, and extra columns where it can.</p>
-                <div class="callout">
-                  <strong>Credits</strong>
-                  If the export includes <strong>Credits</strong>, they roll into Pacing, Current Quarter Info, and Weekly Scrum Changes automatically.
-                </div>
+                <div class="meta-row"><span class="badge auto">Automatic</span></div>
+                <h3>Automatic tabs</h3>
+                <p>Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes are rebuilt from the latest pasted data.</p>
               </article>
               <article class="card">
-                <div class="meta-row"><span class="badge paste">QTD Input</span></div>
-                <h3>Quarter-to-date TTAM export</h3>
-                <p>Paste the raw export with headers starting at A5. Required TTAM headers are <strong>Campaign ID</strong> and <strong>Cost</strong>.</p>
+                <div class="meta-row"><span class="badge manual">Manual</span></div>
+                <h3>Manual tabs</h3>
+                <p>Manual Overrides, Account Calls, and Admin should only be updated when quarter-specific values change.</p>
               </article>
               <article class="card">
-                <div class="meta-row"><span class="badge paste">L30D Input</span></div>
-                <h3>Last 30 days TTAM export</h3>
-                <p>Paste the raw export with headers starting at A5. Extra columns are fine as long as the required headers are present.</p>
-              </article>
-              <article class="card">
-                <div class="meta-row"><span class="badge paste">L7D Input</span></div>
-                <h3>Last 7 days TTAM export</h3>
-                <p>Paste the raw export with headers starting at A5. This data supports current short-term performance comparisons.</p>
+                <div class="meta-row"><span class="badge reference">Reference</span></div>
+                <h3>Saved history</h3>
+                <p>Call history and archive tabs are there for reference. They are not part of the weekly paste routine.</p>
               </article>
             </div>
           </section>
 
-          <section class="section" id="manual-tabs" data-section>
+          <section class="section" id="performance-inputs" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Manual Tabs</div>
+                  <div class="section-kicker">Performance Inputs</div>
+                  <button class="hint" type="button" aria-label="Performance input tip" data-tip="The Performance tab depends on three TTAM exports: L7D, L30D, and QTD. Every export must include Cost and Campaign ID.">i</button>
                 </div>
-                <h2>Where manual updates belong</h2>
+                <h2>How to prepare and paste TTAM data</h2>
               </div>
             </div>
 
             <div class="mini-table">
               <div class="mini-table-row">
-                <strong>Admin</strong>
-                <span>Use Admin for account-level fields such as Current Quarter Goal, Total Call, BU, Business Center ID, and notes.</span>
+                <strong>Source link</strong>
+                <span><a class="source-link" href="https://ads.tiktok.com/i18n/reporting/pivot/table/create?btm_ppre=a05919.b73431.c0.d0&btm_pre=a05919.b41061.c9361.d72122&page_show_id=40db7e40-8771-466a-933e-f8a30be8c2f0&aadvid=1631498159297541" target="_blank" rel="noreferrer">TTAM Demo Account</a></span>
               </div>
               <div class="mini-table-row">
-                <strong>Budget Overrides</strong>
-                <span>Use Budget Overrides for campaign-level budget corrections when the Scrum budget should not be used directly for the current quarter.</span>
+                <strong>Required exports</strong>
+                <span>Export <strong>L7D</strong>, <strong>L30D</strong>, and <strong>QTD</strong> data and paste each one into its matching tab starting at A5.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Required fields</strong>
+                <span>Every TTAM export must include <strong>Cost</strong> and <strong>Campaign ID</strong>.</span>
+              </div>
+            </div>
+
+            <details open>
+              <summary>Recommended TTAM export fields</summary>
+              <div class="details-body">
+                <ul class="plain-list">
+                  <li>Budget</li>
+                  <li>Objective</li>
+                  <li>Spend</li>
+                  <li>CPM</li>
+                  <li>CPC</li>
+                  <li>CTR</li>
+                  <li>CTR All</li>
+                  <li>6s VTR</li>
+                  <li>Impressions</li>
+                  <li>Clicks</li>
+                  <li>Video Views</li>
+                  <li>Reach</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="callout">
+              <strong>Additional metrics are fine</strong>
+              Feel free to add more metrics. They will dynamically ingest into the tracker as long as they are pasted with a header.
+            </div>
+          </section>
+
+          <section class="section" id="scrum-inputs" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Scrum Inputs</div>
+                  <button class="hint" type="button" aria-label="Scrum input tip" data-tip="Set Aeolus to This Quarter, include all BPMs you are linked to, and choose one spend field before exporting.">i</button>
+                </div>
+                <h2>How to prepare and paste the Aeolus Scrum export</h2>
+              </div>
+            </div>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Source link</strong>
+                <span><a class="source-link" href="https://mmm.tiktok-row.net/analytics/biportal/dashboard/detail/26989?sheetId=62949" target="_blank" rel="noreferrer">Aeolus Pull (Scrum)</a></span>
+              </div>
+              <div class="mini-table-row">
+                <strong>First open settings</strong>
+                <span>Date: <strong>This Quarter</strong>. BPM: <strong>all BPMs you are currently linked to</strong>. Hide Zero Spend: <strong>Yes</strong>.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Paste location</strong>
+                <span>Paste the export into <strong>Scrum Input</strong> starting at <strong>A5</strong>.</span>
+              </div>
+            </div>
+
+            <div class="callout warn">
+              <strong>Pick one spend field</strong>
+              Select either <strong>Net Spend (credits removed)</strong> or <strong>Total Spend</strong> as your source of truth. Do not include both in your export.
+            </div>
+
+            <details>
+              <summary>Recommended Aeolus export columns</summary>
+              <div class="details-body">
+                <div class="grid two">
+                  <article class="card">
+                    <ul class="plain-list">
+                      <li>Business Center Id</li>
+                      <li>Campaign Id</li>
+                      <li>campaign_status</li>
+                      <li>Advertiser Id</li>
+                      <li>KAL Name</li>
+                      <li>Advertiser Name</li>
+                      <li>Account Name</li>
+                      <li>Agency Account Name</li>
+                      <li>Opportunity ID</li>
+                      <li>Opportunity Name</li>
+                      <li>Campaign Name</li>
+                      <li>Campaign Label Name</li>
+                      <li>Campaign Status</li>
+                      <li>Paused - On/Off</li>
+                      <li>CST Tier</li>
+                      <li>Brand/Performance</li>
+                      <li>Product Tag</li>
+                      <li>Product Breaker</li>
+                      <li>campaign_id</li>
+                      <li>Campaign Name</li>
+                      <li>Campaign Status (TTAM)</li>
+                      <li>Campaign Label</li>
+                      <li>Objective Name</li>
+                      <li>Optimization Goal Name</li>
+                      <li>Scenario (Category)</li>
+                    </ul>
+                  </article>
+                  <article class="card">
+                    <ul class="plain-list">
+                      <li>Activity Name</li>
+                      <li>optimization_goal</li>
+                      <li>Start_Date</li>
+                      <li>End Date</li>
+                      <li>First Spend Date</li>
+                      <li>Last Spend Date</li>
+                      <li>Flight Length</li>
+                      <li>Days Remaining</li>
+                      <li>Budget Mode</li>
+                      <li>Currency Code</li>
+                      <li>Incentive Type</li>
+                      <li>Currency Rate</li>
+                      <li>Current Campaign Budget</li>
+                      <li>Current Ad Group Budget</li>
+                      <li>Current Budget in USD $</li>
+                      <li>Old Budget</li>
+                      <li>Last Budget +/-</li>
+                      <li>Last Budget Change Timestamp</li>
+                      <li>Total Spend</li>
+                      <li>Credits</li>
+                      <li>Net Spend (Credits)</li>
+                      <li>Vouchers</li>
+                      <li>Net Spend (Vouchers)</li>
+                      <li>Spend Left</li>
+                      <li>Average Daily Spend</li>
+                      <li>Yesterday's Spend</li>
+                      <li>Today's Spend</li>
+                      <li>% of Budget Delivered</li>
+                      <li>est. DRR</li>
+                      <li>L7 DRR</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <section class="section" id="manual-overrides" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Manual Overrides</div>
+                  <button class="hint" type="button" aria-label="Manual overrides tip" data-tip="Use Manual Overrides when the Scrum budget does not represent the amount that belongs to the quarter currently being tracked.">i</button>
+                </div>
+                <h2>When and how to use manual budget overrides</h2>
+              </div>
+            </div>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Use this section when</strong>
+                <span>A campaign crosses into or out of the current quarter, or when the raw Scrum budget should not be used directly for current-quarter pacing.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>What to enter</strong>
+                <span>Enter only the amount that belongs to the quarter currently being tracked, plus a note that explains the override.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>When to leave it blank</strong>
+                <span>If the Scrum budget already reflects the correct amount for the quarter, do not add an override.</span>
+              </div>
+            </div>
+
+            <details open>
+              <summary>Example: a campaign that begins in Q1 and ends in Q3</summary>
+              <div class="details-body">
+                The full campaign budget spans more than one quarter. Enter only the amount that belongs to the current quarter and note that the campaign runs from Q1 to Q3.
+              </div>
+            </details>
+
+            <details>
+              <summary>Example: a campaign that begins in Q1 and ends in Q2</summary>
+              <div class="details-body">
+                If you are tracking Q2, enter only the amount that still belongs to Q2. Do not include the Q1 portion that has already passed.
+              </div>
+            </details>
+
+            <details>
+              <summary>Example: a campaign that begins in Q2 and ends in Q3</summary>
+              <div class="details-body">
+                Enter only the amount planned for Q2. Leave the Q3 portion out until Q3 is the quarter being tracked.
+              </div>
+            </details>
+          </section>
+
+          <section class="section" id="account-calls" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Account Calls</div>
+                </div>
+                <h2>How to handle account call updates</h2>
+              </div>
+            </div>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Total Call</strong>
+                <span>Total Call is a manual value. It does not come from TTAM or Aeolus exports.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Where to update it</strong>
+                <span>Update Total Call in the account calls area or the linked Admin field whenever the quarter call changes.</span>
               </div>
               <div class="mini-table-row">
                 <strong>Call History</strong>
-                <span>Call History is reference-only. It keeps past Total Call changes so prior values remain available.</span>
+                <span>Call History keeps earlier manual values so the current quarter call can change without losing past context.</span>
               </div>
             </div>
 
             <div class="callout">
-              <strong>Simple split</strong>
-              Admin is for account-level values. Budget Overrides is for campaign-level budget corrections.
+              <strong>Simple rule</strong>
+              Treat Total Call as a manual business value. Review it when the account plan changes, not when you paste exports.
             </div>
           </section>
 
-          <section class="section" id="admin-tab-help" data-section>
+          <section class="section" id="admin" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Admin Tab</div>
-                  <button class="hint" type="button" aria-label="Admin tab tip" data-tip="Use Admin for account-level values that should stay with the workbook across refreshes. Do not use it for campaign-level budget corrections.">i</button>
+                  <div class="section-kicker">Admin</div>
+                  <button class="hint" type="button" aria-label="Admin tip" data-tip="Use Admin for account-level setup fields, goals, and other values that should stay with the workbook across refreshes.">i</button>
                 </div>
-                <h2>How to use the Admin tab</h2>
+                <h2>What belongs in Admin</h2>
               </div>
             </div>
-
-            <p class="section-lead">
-              Admin stores the manual account fields that should stay with the workbook across refreshes.
-            </p>
 
             <div class="mini-table">
               <div class="mini-table-row">
@@ -1490,159 +1776,18 @@
                 <span>Update this when the quarter target changes.</span>
               </div>
               <div class="mini-table-row">
-                <strong>Total Call</strong>
-                <span>Update this manually when the account-level call changes. It does not come from pasted Scrum data.</span>
+                <strong>Account setup fields</strong>
+                <span>Use Admin for BU, Business Center ID, BLS, NCS, notes, and other account-level details that need to stay with the workbook.</span>
               </div>
               <div class="mini-table-row">
-                <strong>Account fields</strong>
-                <span>Use Admin for BU, BLS, NCS, Business Center ID, and notes. Update these only when the source information changes.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Auto-filled fields</strong>
-                <span>Brand, account name, and advertiser details may fill from Scrum when available. Manual fields remain in Admin.</span>
-              </div>
-            </div>
-
-            <ul class="plain-list">
-              <li><strong>Review when values change:</strong> Current Quarter Goal, Total Call, and any manual account details.</li>
-              <li><strong>Leave in place during refreshes:</strong> Admin values stay with the workbook unless you clear manual inputs.</li>
-              <li><strong>Use Budget Overrides for campaign budgets:</strong> Do not try to manage quarter-boundary budget corrections in Admin.</li>
-            </ul>
-
-            <div class="callout">
-              <strong>Total Call rule</strong>
-              Total Call is always a manual value. Update it in Admin whenever it changes during the quarter.
-            </div>
-          </section>
-
-          <section class="section" id="budget-overrides-help" data-section>
-            <div class="section-header">
-              <div>
-                <div class="section-topline">
-                  <div class="section-kicker">Budget Overrides</div>
-                  <button class="hint" type="button" aria-label="Budget Overrides tip" data-tip="Use Budget Overrides only when the Scrum budget does not match the amount that belongs in the current quarter.">i</button>
-                </div>
-                <h2>How to use Budget Overrides</h2>
-              </div>
-            </div>
-
-            <p class="section-lead">
-              Budget Overrides is for quarter-specific budget corrections. If the Scrum budget already reflects the correct
-              amount for the current quarter, leave this tab blank.
-            </p>
-
-            <div class="mini-table">
-              <div class="mini-table-row">
-                <strong>Use it when</strong>
-                <span>A campaign crosses into or out of the current quarter, or when the Scrum budget should not be used directly for current-quarter pacing.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Enter</strong>
-                <span>The amount that belongs to the current quarter only, plus a short note so other users know why the override was added.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Do not use it when</strong>
-                <span>The Scrum budget already reflects the correct amount for the quarter currently being tracked.</span>
+                <strong>Auto-filled details</strong>
+                <span>Brand, account, and advertiser details may fill from Scrum when available. Manual fields still live in Admin.</span>
               </div>
             </div>
 
             <div class="callout">
-              <strong>Example assumption</strong>
-              The examples below assume the tracker is currently set to Q2. In every case, enter only the budget that belongs to Q2.
-            </div>
-
-            <details open>
-              <summary>A campaign that begins in Q1 and ends in Q3</summary>
-              <div class="details-body">
-                This campaign spans before and after the current quarter. Do not use the full campaign budget from Scrum for Q2 pacing.
-                In Budget Overrides, enter only the amount planned for Q2 and add a note that the campaign runs from Q1 to Q3.
-              </div>
-            </details>
-
-            <details>
-              <summary>A campaign that begins in Q1 and ends in Q2</summary>
-              <div class="details-body">
-                Part of the campaign budget belongs to Q1 and part belongs to Q2. If the tracker is on Q2, enter only the amount that still applies to Q2.
-                Do not include the Q1 portion that has already passed.
-              </div>
-            </details>
-
-            <details>
-              <summary>A campaign that begins in Q2 and ends in Q3</summary>
-              <div class="details-body">
-                This campaign starts in the current quarter and continues into the next one. Enter only the portion planned for Q2.
-                Leave the Q3 portion out of the override until Q3 is the quarter being tracked.
-              </div>
-            </details>
-          </section>
-
-          <section class="section" id="refresh-actions" data-section>
-            <div class="section-header">
-              <div>
-                <div class="section-topline">
-                  <div class="section-kicker">Refresh Actions</div>
-                  <button class="hint" type="button" aria-label="Refresh action tip" data-tip="Use the smallest refresh that matches your update. This keeps the workbook faster and makes troubleshooting easier.">i</button>
-                </div>
-                <h2>What each refresh does</h2>
-              </div>
-            </div>
-
-            <div class="grid two">
-              <article class="card">
-                <h3>Refresh All Insights</h3>
-                <p>Use this when you updated more than one raw input tab, or when you want to rebuild the workbook view together.</p>
-              </article>
-              <article class="card">
-                <h3>Refresh Scrum / QTD / L30D / L7D Only</h3>
-                <p>Use these when you only changed one raw input tab and want to save and normalize that input without redrawing the other output tabs yet.</p>
-              </article>
-              <article class="card">
-                <h3>Refresh Performance Only</h3>
-                <p>Use this when the TTAM data is already current and you only want to redraw the Performance tab.</p>
-              </article>
-              <article class="card">
-                <h3>Refresh Current Quarter Info Only</h3>
-                <p>Use this when the normalized data is current and you only want to redraw the Current Quarter Info tab.</p>
-              </article>
-              <article class="card">
-                <h3>Refresh Pacing Only</h3>
-                <p>Use this when the normalized data is current and you only want to redraw the Pacing tab.</p>
-              </article>
-            </div>
-
-            <div class="callout warn">
-              <strong>Important</strong>
-              The input-specific refresh actions update that source cleanly first. After that, choose which output tab you want to rebuild.
-            </div>
-          </section>
-
-          <section class="section" id="stays-clears" data-section>
-            <div class="section-header">
-              <div>
-                <div class="section-topline">
-                  <div class="section-kicker">What Stays / What Clears</div>
-                </div>
-                <h2>What stays and what clears</h2>
-              </div>
-            </div>
-
-            <div class="mini-table">
-              <div class="mini-table-row">
-                <strong>Refresh actions</strong>
-                <span>Rebuild views from the current data. Saved Scrum history, Call History, Admin details, and Budget Overrides stay in place.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Clear Scrum Input</strong>
-                <span>Clears only the current Scrum Input tab. Saved Scrum history stays for reference.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Clear All Input Tabs</strong>
-                <span>Clears Scrum Input, QTD Input, L30D Input, and L7D Input. Admin, Budget Overrides, saved history, and archive tabs stay.</span>
-              </div>
-              <div class="mini-table-row">
-                <strong>Clear Manual Inputs</strong>
-                <span>Clears manual-only account rows plus manual fields in Admin and Budget Overrides. Current Quarter Goal, saved history, and Scrum-discovered account rows stay.</span>
-              </div>
+              <strong>Admin is not a weekly paste area</strong>
+              It is a manual setup area. Only change Admin when the quarter goal or account-level information changes.
             </div>
           </section>
 
@@ -1650,140 +1795,115 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Archive</div>
+                  <div class="section-kicker">Archive / Quarter Rollover</div>
                 </div>
-                <h2>Archive Current Quarter</h2>
+                <h2>How quarter rollover works</h2>
               </div>
             </div>
 
-            <p class="section-lead">
-              Archive Current Quarter saves a quarter summary for reference before the workbook is prepared for the next quarter.
-            </p>
-
             <ol class="steps">
-              <li>A quarter summary snapshot is saved into a quarter-labeled archive tab.</li>
-              <li>The raw input tabs and quarter-specific manual entries are cleared so the workbook is ready for the next quarter.</li>
-              <li>Saved Scrum history and Call History stay in the workbook for reference.</li>
+              <li>Archive Current Quarter saves a quarter summary into a quarter-labeled archive tab.</li>
+              <li>The current-quarter raw inputs and quarter-specific manual entries are cleared so the workbook is ready for the next quarter.</li>
+              <li>Saved history, including call history and archive tabs, stays in the workbook for reference.</li>
             </ol>
 
             <div class="callout">
-              <strong>Use it when the quarter is complete</strong>
-              This is the quarter-end reset path. Use it after the quarter is finished and before reusing the workbook for the next quarter.
+              <strong>Use this at quarter end</strong>
+              Archive / quarter rollover is the reset path after the quarter is complete, not part of the normal weekly workflow.
             </div>
           </section>
 
-          <section class="section" id="weekly-review" data-section>
+          <section class="section" id="refresh-actions" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Weekly Review</div>
+                  <div class="section-kicker">Refresh Actions</div>
+                  <button class="hint" type="button" aria-label="Refresh action tip" data-tip="Use the smallest refresh that matches your change. Use Refresh All Insights when several inputs changed together.">i</button>
                 </div>
-                <h2>What to review each week</h2>
+                <h2>When to use each refresh action</h2>
               </div>
             </div>
 
-            <ul class="plain-list">
-              <li><strong>Current Quarter Info:</strong> review Total Call, booked budget, spend, credits, and overall account status.</li>
-              <li><strong>Pacing:</strong> review campaign pacing, spend, effective budgets, remaining budget, and suggested daily spend.</li>
-              <li><strong>Weekly Scrum Changes:</strong> review recent starts, endings, pauses, budget changes, and status changes.</li>
-              <li><strong>Budget Overrides:</strong> review quarter-boundary campaigns and confirm any override still matches the current quarter.</li>
-              <li><strong>Admin:</strong> review when account details, Current Quarter Goal, or Total Call values change.</li>
-            </ul>
+            <div class="grid two">
+              <article class="card">
+                <h3>Refresh All Insights</h3>
+                <p>Use this when you updated more than one raw input tab, or when you want the workbook views rebuilt together.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Scrum Only</h3>
+                <p>Use this when only the Scrum export changed and you want to normalize that input first.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh QTD / L30D / L7D Only</h3>
+                <p>Use these when only one TTAM export changed and you want to update that source without redrawing everything else yet.</p>
+              </article>
+              <article class="card">
+                <h3>Refresh Performance / Current Quarter Info / Pacing Only</h3>
+                <p>Use these when the normalized data is current and you only want to redraw one output tab.</p>
+              </article>
+            </div>
+
+            <div class="callout warn">
+              <strong>Best default</strong>
+              If you are not sure which refresh to use after multiple updates, choose <strong>Refresh All Insights</strong>.
+            </div>
           </section>
 
           <section class="section" id="troubleshooting" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Troubleshooting</div>
-                  <button class="hint" type="button" aria-label="Troubleshooting tip" data-tip="Open the issue that matches what you see. These fixes are meant to be used one symptom at a time.">i</button>
+                  <div class="section-kicker">Troubleshooting / Common Mistakes</div>
+                  <button class="hint" type="button" aria-label="Troubleshooting tip" data-tip="These are the fastest checks when a tab looks blank or a refresh does not behave the way you expected.">i</button>
                 </div>
-                <h2>Common issues and quick fixes</h2>
+                <h2>Common mistakes and quick fixes</h2>
               </div>
             </div>
 
             <details open>
-              <summary>Could not detect a valid header row</summary>
+              <summary>Missing Cost or Campaign ID in TTAM exports</summary>
               <div class="details-body">
-                The pasted file usually does not include the expected headers. Re-export the file with headers included, then paste again.
+                The Performance tab depends on these fields. Re-export the TTAM data with <strong>Cost</strong> and <strong>Campaign ID</strong> included.
               </div>
             </details>
 
             <details>
-              <summary>Missing required header groups</summary>
+              <summary>Both Net Spend and Total Spend were included in the Aeolus export</summary>
               <div class="details-body">
-                The export is missing a required field. TTAM exports need <strong>Campaign ID</strong> and <strong>Cost</strong>. Re-export with the missing field included.
+                Choose one spend field as the source of truth and export again. Do not include both.
               </div>
             </details>
 
             <details>
-              <summary>No data rows were detected</summary>
+              <summary>Data was pasted in the wrong place</summary>
               <div class="details-body">
-                You may have pasted headers only, or the rows below the header are totals rows, repeated headers, or blank rows.
+                All raw exports should be pasted with headers starting at <strong>A5</strong>. Re-paste in the correct location, then refresh again.
               </div>
             </details>
 
             <details>
-              <summary>Performance looks blank</summary>
+              <summary>The Performance tab looks blank</summary>
               <div class="details-body">
-                One or more TTAM tabs is missing or invalid. Validate the inputs, fix the missing field, then refresh the matching dataset or run Refresh All Insights.
+                One or more TTAM tabs may be missing, invalid, or missing required fields. Validate the exports, re-paste them, then refresh the matching dataset or run Refresh All Insights.
               </div>
             </details>
 
             <details>
-              <summary>Pacing looks blank</summary>
+              <summary>The Scrum-based tabs look blank</summary>
               <div class="details-body">
-                Scrum Input is missing or invalid. Paste the latest Scrum data, then run Refresh Pacing Only or Refresh All Insights.
+                Check the Aeolus export settings, confirm the data was pasted into Scrum Input at A5, and refresh Scrum or Refresh All Insights.
               </div>
             </details>
 
             <details>
-              <summary>I replaced the tracker script with a newer version</summary>
+              <summary>The workbook was updated with a newer script version</summary>
               <div class="details-body">
-                Run <strong>Upgrade Workbook</strong> once before continuing. This moves older workbook layouts into the current structure.
+                Run <strong>Upgrade Workbook</strong> once before continuing. This aligns older workbook layouts with the current version.
               </div>
             </details>
 
             <div class="footer-note">
-              Recovery order: validate inputs, recreate missing tabs if needed, run Upgrade Workbook if the script version changed, then refresh again.
-            </div>
-          </section>
-
-          <section class="section" id="definitions" data-section>
-            <div class="section-header">
-              <div>
-                <div class="section-topline">
-                  <div class="section-kicker">Key Concepts</div>
-                </div>
-                <h2>Tracker-specific terms</h2>
-              </div>
-            </div>
-
-            <div class="grid two">
-              <article class="card">
-                <h3>Current Quarter Goal</h3>
-                <p>The quarter target maintained manually in Admin.</p>
-              </article>
-              <article class="card">
-                <h3>Total Call</h3>
-                <p>The current account-level call for the quarter. Update it manually in Admin.</p>
-              </article>
-              <article class="card">
-                <h3>Budget Override</h3>
-                <p>A manual budget used when the Scrum budget should not be used directly for the current quarter.</p>
-              </article>
-              <article class="card">
-                <h3>Quarter Boundary Campaign</h3>
-                <p>A campaign that has either started before or will end after the current quarter. Use Budget Overrides to correct the applicable budget for this quarter.</p>
-              </article>
-              <article class="card">
-                <h3>Call History</h3>
-                <p>A saved record of past Total Call updates so earlier manual values remain available for reference.</p>
-              </article>
-              <article class="card">
-                <h3>Upgrade Workbook</h3>
-                <p>A one-time action used after replacing an older tracker script so the workbook layout matches the current version.</p>
-              </article>
+              Recovery order: validate source settings, re-export if needed, paste at A5, run Upgrade Workbook if the script changed, then refresh again.
             </div>
 
             <a class="back-to-top" href="#top">Back to top</a>
