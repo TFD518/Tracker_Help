@@ -1,9 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TikTok Tracker Help</title>
+    <title>CSM Scrum and Performance Tracker Help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
         --bg: #f7fbfb;
@@ -50,7 +54,7 @@
           radial-gradient(circle at 84% 12%, rgba(254, 44, 85, 0.2), transparent 22%),
           radial-gradient(circle at 78% 72%, rgba(28, 183, 179, 0.14), transparent 24%),
           linear-gradient(180deg, #fcffff 0%, #f6fbfb 48%, #ffffff 100%);
-        font: 16px/1.65 "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+        font: 600 16px/1.65 "Poppins", "Segoe UI", sans-serif;
       }
 
       body::before {
@@ -73,7 +77,7 @@
         padding: 0 0.28em;
         border-radius: 0.45em;
         background: rgba(255, 255, 255, 0.8);
-        font: 700 0.94em/1.2 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font: 700 0.94em/1.2 "Poppins", "Segoe UI", sans-serif;
       }
 
       button,
@@ -169,7 +173,7 @@
         background: rgba(0, 0, 0, 0.88);
         color: #ffffff;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-        font: 700 12px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 12px/1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -195,8 +199,7 @@
       .hero h1 {
         margin-top: 18px;
         max-width: 11ch;
-        font: 800 clamp(3rem, 6vw, 5.6rem)/0.94 "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
-        text-transform: uppercase;
+        font: 800 clamp(3rem, 6vw, 5.6rem)/0.96 "Poppins", "Segoe UI", sans-serif;
       }
 
       .hero-copy > p {
@@ -274,7 +277,7 @@
 
       .metric-label {
         color: var(--soft-muted);
-        font: 700 11px/1.2 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1.2 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -328,7 +331,7 @@
         border-radius: 999px;
         background: rgba(0, 0, 0, 0.94);
         color: #ffffff;
-        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.1em;
         text-transform: uppercase;
       }
@@ -338,9 +341,7 @@
         width: 8px;
         height: 8px;
         border-radius: 999px;
-        background: var(--pink);
-        box-shadow: 0 0 14px rgba(254, 44, 85, 0.6);
-        animation: pulse 1.8s ease-in-out infinite;
+        background: var(--teal);
       }
 
       .demo-card h2 {
@@ -418,7 +419,7 @@
 
       .demo-stat .stat-value {
         display: block;
-        font: 800 2rem/1 "Avenir Next Condensed", "Arial Narrow", sans-serif;
+        font: 800 2rem/1 "Poppins", "Segoe UI", sans-serif;
         color: var(--panel-ink);
       }
 
@@ -455,7 +456,7 @@
         align-items: center;
         gap: 8px;
         color: var(--soft-muted);
-        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -612,7 +613,7 @@
 
       .spotlight-kicker {
         color: var(--soft-muted);
-        font: 700 11px/1.1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1.1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -655,7 +656,7 @@
 
       .section-kicker {
         color: var(--soft-muted);
-        font: 700 11px/1.1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1.1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -688,7 +689,7 @@
         padding: 0 12px;
         border: 1px solid transparent;
         border-radius: 999px;
-        font: 700 11px/1 "Avenir Next", "Arial Narrow", sans-serif;
+        font: 700 11px/1 "Poppins", "Segoe UI", sans-serif;
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
@@ -749,57 +750,48 @@
         border-radius: 999px;
         background: rgba(0, 0, 0, 0.08);
         color: var(--ink);
-        cursor: help;
-        font: 800 13px/1 "Avenir Next", sans-serif;
-      }
-
-      .hint::before,
-      .hint::after {
-        position: absolute;
-        left: 50%;
-        opacity: 0;
-        pointer-events: none;
+        cursor: pointer;
+        font: 800 13px/1 "Poppins", "Segoe UI", sans-serif;
         transition:
-          opacity 150ms ease,
-          transform 150ms ease;
+          transform 180ms ease,
+          background-color 180ms ease,
+          box-shadow 180ms ease;
       }
 
-      .hint::before {
-        content: attr(data-tip);
-        bottom: calc(100% + 14px);
-        transform: translate(-50%, 8px);
-        width: min(250px, 56vw);
-        padding: 10px 12px;
-        border-radius: 14px;
-        background: rgba(0, 0, 0, 0.92);
-        color: #ffffff;
-        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
-        font: 600 12px/1.45 "Avenir Next", sans-serif;
-        text-align: left;
-      }
-
-      .hint::after {
-        content: "";
-        bottom: calc(100% + 6px);
-        transform: translate(-50%, 8px);
-        border-top: 8px solid rgba(0, 0, 0, 0.92);
-        border-right: 8px solid transparent;
-        border-left: 8px solid transparent;
-      }
-
-      .hint:hover::before,
-      .hint:hover::after,
-      .hint.is-open::before,
-      .hint.is-open::after,
-      .hint:focus-visible::before,
-      .hint:focus-visible::after {
-        opacity: 1;
-        transform: translate(-50%, 0);
+      .hint:hover,
+      .hint.is-active,
+      .hint:focus-visible {
+        transform: translateY(-1px);
+        background: rgba(28, 183, 179, 0.18);
+        box-shadow: 0 8px 18px rgba(28, 183, 179, 0.12);
       }
 
       .hint:focus-visible {
         outline: 2px solid var(--pink);
         outline-offset: 2px;
+      }
+
+      .app-tooltip {
+        position: fixed;
+        top: 0;
+        left: 0;
+        max-width: min(320px, calc(100vw - 24px));
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.94);
+        color: #ffffff;
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.2);
+        font: 700 12px/1.5 "Poppins", "Segoe UI", sans-serif;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px);
+        transition: opacity 150ms ease, transform 150ms ease;
+        z-index: 60;
+      }
+
+      .app-tooltip.is-visible {
+        opacity: 1;
+        transform: translateY(0);
       }
 
       .callout {
@@ -941,7 +933,7 @@
         border: 1px solid rgba(0, 0, 0, 0.08);
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.82);
-        font: 700 12px/1 "Avenir Next", sans-serif;
+        font: 700 12px/1 "Poppins", "Segoe UI", sans-serif;
         transition:
           transform 180ms ease,
           border-color 180ms ease,
@@ -1153,56 +1145,56 @@
     <div class="page">
       <header class="hero" id="top">
         <div class="hero-copy">
-          <div class="eyebrow">Tracker Help Experience</div>
-          <h1>High-energy help for staying on top of the tracker.</h1>
+          <div class="eyebrow">Help</div>
+          <h1>CSM Scrum and Performance Tracker</h1>
           <p>
-            This web view keeps the same tracker guidance, but wraps it in a brighter, more interactive experience so the
-            weekly workflow is faster to scan, easier to revisit, and clearer to teach.
+            Use this page to set up the workbook, paste weekly exports, update the correct manual fields, and run the
+            right refresh actions.
           </p>
 
           <div class="hero-actions">
-            <a class="button primary" href="#start-here">Launch the workflow</a>
-            <a class="button secondary" href="#troubleshooting">Jump to quick fixes</a>
+            <a class="button primary" href="#start-here">How to Use</a>
+            <a class="button secondary" href="#troubleshooting">Troubleshooting</a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric">
-              <span class="metric-label">Weekly rhythm</span>
-              <strong>Paste four exports, adjust Admin only when values change, then refresh what you need.</strong>
+              <span class="metric-label">Weekly update</span>
+              <strong>Paste Scrum, QTD, L30D, and L7D exports, then refresh the views you want to review.</strong>
             </div>
             <div class="metric">
-              <span class="metric-label">Best review tabs</span>
-              <strong>Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</strong>
+              <span class="metric-label">Manual tabs</span>
+              <strong>Use Admin and Budget Overrides only when a manual value needs to change.</strong>
             </div>
             <div class="metric">
-              <span class="metric-label">Baseline</span>
-              <strong>Mirrors the tracker Help guidance while feeling closer to a polished product demo.</strong>
+              <span class="metric-label">Review tabs</span>
+              <strong>Start with Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</strong>
             </div>
           </div>
         </div>
 
         <div class="hero-demo">
           <div class="demo-card">
-            <div class="demo-label">Tracker pulse</div>
-            <h2>The cleanest weekly loop</h2>
-            <p>Move in sequence and the workbook does the heavy lifting after the raw inputs land.</p>
+            <div class="demo-label">Quick Start</div>
+            <h2>How to Use</h2>
+            <p>Follow this order when you update the workbook.</p>
 
             <div class="workflow-stack">
               <div class="workflow-item" data-step="1">
-                <strong>Build or upgrade once</strong>
-                <span>Only needed for a fresh copy or after replacing an older script.</span>
+                <strong>Build or upgrade the workbook if needed</strong>
+                <span>Do this for a new copy or after replacing an older tracker script.</span>
               </div>
               <div class="workflow-item" data-step="2">
-                <strong>Paste raw exports into the input tabs</strong>
-                <span>Scrum plus QTD, L30D, and L7D TTAM data all start at A5.</span>
+                <strong>Paste the input data</strong>
+                <span>Scrum, QTD, L30D, and L7D all start at A5.</span>
               </div>
               <div class="workflow-item" data-step="3">
-                <strong>Refresh with intent</strong>
-                <span>Use the full rebuild after broad changes, or targeted actions when only one area moved.</span>
+                <strong>Update manual tabs only when needed</strong>
+                <span>Use Admin for account-level fields and Budget Overrides for quarter-specific budget corrections.</span>
               </div>
               <div class="workflow-item" data-step="4">
-                <strong>Review the insight tabs</strong>
-                <span>Focus on pacing, performance, and weekly change detection before the next handoff.</span>
+                <strong>Refresh and review</strong>
+                <span>Run the matching refresh action, then review the main output tabs.</span>
               </div>
             </div>
           </div>
@@ -1210,19 +1202,19 @@
           <div class="demo-stats">
             <div class="demo-stat">
               <span class="stat-value">4</span>
-              <span class="stat-label">Raw input tabs to refresh weekly</span>
+              <span class="stat-label">Input tabs updated weekly</span>
             </div>
             <div class="demo-stat">
               <span class="stat-value">2</span>
-              <span class="stat-label">Manual areas that matter most</span>
+              <span class="stat-label">Manual tabs to review when values change</span>
             </div>
             <div class="demo-stat">
               <span class="stat-value">1</span>
-              <span class="stat-label">Quarter-end archive path</span>
+              <span class="stat-label">Archive path for quarter rollover</span>
             </div>
             <div class="demo-stat">
-              <span class="stat-value">Fast</span>
-              <span class="stat-label">Recovery flow when data looks off</span>
+              <span class="stat-value">A5</span>
+              <span class="stat-label">Paste starting row for all raw exports</span>
             </div>
           </div>
         </div>
@@ -1231,30 +1223,33 @@
       <div class="layout">
         <aside class="toc">
           <div class="toc-head">
-            <span>Navigator</span>
-            <h2>Move like a guided demo</h2>
-            <p>Use the sticky rail to jump sections, track scroll progress, and stay oriented as the page animates in.</p>
+            <span>Navigation</span>
+            <h2>Help sections</h2>
+            <p>Jump to the section you need. The current section highlights as you scroll.</p>
           </div>
 
           <div class="toc-meter" aria-hidden="true"><span id="toc-progress-bar"></span></div>
 
           <nav>
             <a href="#overview">Overview</a>
-            <a href="#start-here">Getting Started</a>
-            <a href="#tab-guide">Tab Guide</a>
-            <a href="#paste-data">What Gets Pasted Where</a>
-            <a href="#manual-updates">Manual Updates</a>
+            <a href="#start-here">How to Use</a>
+            <a href="#tab-guide">Tabs</a>
+            <a href="#paste-data">Input Tabs</a>
+            <a href="#manual-tabs">Manual Tabs</a>
+            <a href="#admin-tab-help">Admin Tab</a>
+            <a href="#budget-overrides-help">Budget Overrides</a>
             <a href="#refresh-actions">Refresh Actions</a>
             <a href="#stays-clears">What Stays / What Clears</a>
             <a href="#archive">Archive / Quarter Rollover</a>
             <a href="#weekly-review">Weekly Review</a>
             <a href="#troubleshooting">Troubleshooting</a>
-            <a href="#definitions">Key Definitions</a>
+            <a href="#definitions">Key Concepts</a>
           </nav>
 
           <div class="toc-note">
-            <strong>Shortcut worth remembering</strong>
-            If you changed multiple raw inputs, use <code>Refresh All Insights</code>. If you only changed one source, a targeted refresh keeps the flow lighter.
+            <strong>Quick rule</strong>
+            If you changed more than one input tab, use <code>Refresh All Insights</code>. If you only changed one source,
+            use the matching targeted refresh first.
           </div>
         </aside>
 
@@ -1262,24 +1257,24 @@
           <section class="spotlight-band">
             <div class="spotlight-band-grid">
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Build</div>
-                <strong>Set the workbook foundation once</strong>
-                <p>Fresh copies need a build. Older workbooks should run Upgrade Workbook once after a script replacement.</p>
+                <div class="spotlight-kicker">Set Up</div>
+                <strong>Build once or run Upgrade Workbook when the script changes</strong>
+                <p>This keeps the workbook structure aligned with the current tracker version.</p>
               </article>
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Paste</div>
-                <strong>Use the raw exports as your source of truth</strong>
-                <p>Scrum drives quarter-state visibility. TTAM drives QTD, L30D, and L7D comparisons.</p>
+                <div class="spotlight-kicker">Input Tabs</div>
+                <strong>Paste Scrum, QTD, L30D, and L7D at A5</strong>
+                <p>The tracker uses these raw exports to update the main views.</p>
               </article>
               <article class="spotlight-card">
-                <div class="spotlight-kicker">Refresh</div>
-                <strong>Choose the lightest rebuild that fits</strong>
-                <p>Targeted refresh actions save time and avoid redrawing tabs you did not change.</p>
+                <div class="spotlight-kicker">Manual Tabs</div>
+                <strong>Use Admin and Budget Overrides with intent</strong>
+                <p>Admin holds account-level fields. Budget Overrides is for quarter-specific budget corrections.</p>
               </article>
               <article class="spotlight-card">
                 <div class="spotlight-kicker">Review</div>
-                <strong>Stay focused on the insight tabs</strong>
-                <p>The most valuable weekly readouts live in Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes.</p>
+                <strong>Focus on the main output tabs after refresh</strong>
+                <p>Current Quarter Info, Pacing, Performance, and Weekly Scrum Changes carry most weekly review work.</p>
               </article>
             </div>
           </section>
@@ -1289,31 +1284,31 @@
               <div>
                 <div class="section-topline">
                   <div class="section-kicker">Overview</div>
-                  <button class="hint" type="button" aria-label="Overview tip" data-tip="Use this page as a quick reference. It mirrors tracker guidance, but packages it with clearer hierarchy and faster navigation.">i</button>
+                  <button class="hint" type="button" aria-label="Overview tip" data-tip="Use this page when you need to confirm where data goes, which tab to update, or which refresh action to run.">i</button>
                 </div>
-                <h2>What this tracker is for</h2>
+                <h2>What this tracker does</h2>
               </div>
               <div class="badge-row">
-                <span class="badge auto">Optional web help</span>
+                <span class="badge auto">Reference</span>
               </div>
             </div>
 
             <p class="section-lead">
-              This tracker keeps weekly Scrum changes, pacing, current-quarter account health, and TTAM performance in one
-              place. It is designed so the workbook does the heavy lifting after the raw exports are pasted.
+              This tracker combines weekly Scrum changes, current-quarter pacing, and TTAM performance in one workbook. After
+              the raw exports are pasted, the output tabs update from that data.
             </p>
 
             <div class="callout">
-              <strong>The simplest mental model</strong>
-              Paste raw exports into the input tabs, update Admin or Budget Overrides only when something truly needs a
-              manual value, then refresh the views you want to review.
+              <strong>Working rule</strong>
+              Paste the raw exports, update Admin or Budget Overrides only when a manual value needs to change, then refresh
+              the views you want to review.
             </div>
 
             <div class="pill-row">
-              <span class="soft-pill">Scrum drives current-quarter spend and campaign status</span>
-              <span class="soft-pill">TTAM drives L7D, L30D, and QTD performance comparisons</span>
-              <span class="soft-pill">Admin stores account details, quarter goal, and Total Call</span>
-              <span class="soft-pill">Budget Overrides is only for exceptions</span>
+              <span class="soft-pill">Scrum updates current-quarter spend and campaign status</span>
+              <span class="soft-pill">TTAM updates QTD, L30D, and L7D performance views</span>
+              <span class="soft-pill">Admin stores account-level manual fields</span>
+              <span class="soft-pill">Budget Overrides corrects quarter-specific budgets when needed</span>
             </div>
           </section>
 
@@ -1321,10 +1316,10 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Start Here</div>
-                  <button class="hint" type="button" aria-label="Getting started tip" data-tip="This sequence is the safest path. If the workbook state feels uncertain, return to this order instead of jumping between tabs.">i</button>
+                  <div class="section-kicker">How to Use</div>
+                  <button class="hint" type="button" aria-label="How to use tip" data-tip="If the workbook state is unclear, return to this order. It is the safest path for a normal weekly update.">i</button>
                 </div>
-                <h2>Getting started in the right order</h2>
+                <h2>Update order</h2>
               </div>
             </div>
 
@@ -1333,15 +1328,15 @@
               <li>If you replaced an older tracker script with a newer one, run <strong>Upgrade Workbook</strong> once before continuing.</li>
               <li>Paste the latest weekly Scrum export into <strong>Scrum Input</strong> starting at <strong>A5</strong>.</li>
               <li>Paste the latest TTAM exports into <strong>QTD Input</strong>, <strong>L30D Input</strong>, and <strong>L7D Input</strong> starting at <strong>A5</strong>.</li>
-              <li>Update <strong>Current Quarter Goal</strong> and <strong>Total Call</strong> in <strong>Admin</strong> when they change. Total Call does not come from pasted Scrum data.</li>
-              <li>Use <strong>Budget Overrides</strong> only when the Scrum budget should not be used as-is for quarter pacing.</li>
-              <li>Run <strong>Refresh All Insights</strong> after multiple updates, or use a targeted refresh when you only changed one thing.</li>
+              <li>Update <strong>Current Quarter Goal</strong> and <strong>Total Call</strong> in <strong>Admin</strong> when they change.</li>
+              <li>Use <strong>Budget Overrides</strong> only when the Scrum budget should not be used directly for the current quarter.</li>
+              <li>Run <strong>Refresh All Insights</strong> after multiple updates, or use a targeted refresh when you only changed one input source.</li>
               <li>Review <strong>Current Quarter Info</strong>, <strong>Pacing</strong>, <strong>Performance</strong>, and <strong>Weekly Scrum Changes</strong>.</li>
             </ol>
 
             <div class="callout warn">
-              <strong>Keep it simple</strong>
-              Most weeks, the only tabs you need to touch are the four raw input tabs plus Admin if a goal or Total Call changed.
+              <strong>Most weeks</strong>
+              The main work is updating the four input tabs and checking Admin only if a goal or Total Call value changed.
             </div>
           </section>
 
@@ -1349,8 +1344,7 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Tab Guide</div>
-                  <button class="hint" type="button" aria-label="Tab guide tip" data-tip="The colored badges separate automatic outputs from manual control surfaces, so you can instantly see where the workbook expects hands-on input.">i</button>
+                  <div class="section-kicker">Tabs</div>
                 </div>
                 <h2>What each tab does</h2>
               </div>
@@ -1360,12 +1354,12 @@
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Current Quarter Info</h3>
-                <p>Top-level account, brand, and BU view for the quarter. This is where to review Total Call vs booked budget, spend, DRR, credits, and pacing ratios.</p>
+                <p>Account, brand, and BU view for the current quarter. Review Total Call, booked budget, spend, credits, and pacing here.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Pacing</h3>
-                <p>Campaign-by-campaign pacing view for the current quarter. Review effective budget used, spend, credits, remaining budget, suggested daily spend, and DRR comparisons here.</p>
+                <p>Campaign-by-campaign pacing view for the current quarter. Review effective budget, spend, remaining budget, suggested daily spend, and pacing status here.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
@@ -1375,17 +1369,17 @@
               <article class="card">
                 <div class="meta-row"><span class="badge auto">Automatic</span></div>
                 <h3>Weekly Scrum Changes</h3>
-                <p>Week-over-week Scrum view. Review the portfolio snapshot, credits, recent starts, recent endings, pauses, DRR changes, and budget changes.</p>
+                <p>Week-over-week Scrum view. Review recent starts, endings, pauses, budget changes, and status changes.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge manual">Manual</span></div>
                 <h3>Budget Overrides</h3>
-                <p>Campaign-level budget adjustments for the current quarter. Only use this when the Scrum budget should not be used directly for pacing.</p>
+                <p>Campaign-level budget corrections for the current quarter. Use this only when the Scrum budget should not be used directly for pacing.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge manual">Manual</span></div>
                 <h3>Admin</h3>
-                <p>Account details, Current Quarter Goal, Total Call, BU, Business Center ID, and notes. Brand, account name, and advertiser details fill in from Scrum when available.</p>
+                <p>Account details, Current Quarter Goal, Total Call, BU, Business Center ID, and notes. This tab keeps the main manual account fields.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge reference">Saved for reference</span></div>
@@ -1395,12 +1389,12 @@
               <article class="card">
                 <div class="meta-row"><span class="badge paste">Paste data</span></div>
                 <h3>Scrum Input</h3>
-                <p>Latest weekly Scrum export. Replace this tab each week. Credits is optional and rolls up automatically when present.</p>
+                <p>Latest weekly Scrum export. Replace this tab each week. If Credits is present, it will roll into the output views automatically.</p>
               </article>
               <article class="card">
                 <div class="meta-row"><span class="badge paste">Paste data</span></div>
                 <h3>QTD / L30D / L7D Input</h3>
-                <p>TTAM exports for quarter-to-date, last 30 days, and last 7 days. These drive the comparison views in Performance and the DRR comparison logic elsewhere.</p>
+                <p>TTAM exports for quarter-to-date, last 30 days, and last 7 days. These drive the Performance tab and related recent trend checks.</p>
               </article>
             </div>
           </section>
@@ -1409,8 +1403,8 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Paste Data</div>
-                  <button class="hint" type="button" aria-label="Paste data tip" data-tip="Starting at A5 matters because the tracker expects room above the pasted export for the workbook's structure and controls.">i</button>
+                  <div class="section-kicker">Input Tabs</div>
+                  <button class="hint" type="button" aria-label="Input tab tip" data-tip="All raw exports start at A5 so the workbook can preserve the rows above the paste area.">i</button>
                 </div>
                 <h2>What gets pasted where</h2>
               </div>
@@ -1420,10 +1414,10 @@
               <article class="card">
                 <div class="meta-row"><span class="badge paste">Scrum Input</span></div>
                 <h3>Weekly Scrum export</h3>
-                <p>Paste the export as-is with headers starting at A5. The tracker will try to ignore totals rows, repeated headers, blank rows, and extra columns where it can.</p>
+                <p>Paste the export as-is with headers starting at A5. The tracker ignores totals rows, repeated headers, blank rows, and extra columns where it can.</p>
                 <div class="callout">
-                  <strong>Optional field worth keeping</strong>
-                  If the export includes <strong>Credits</strong>, they will roll up into Pacing, Current Quarter Info, and Weekly Scrum Changes automatically.
+                  <strong>Credits</strong>
+                  If the export includes <strong>Credits</strong>, they roll into Pacing, Current Quarter Info, and Weekly Scrum Changes automatically.
                 </div>
               </article>
               <article class="card">
@@ -1439,17 +1433,16 @@
               <article class="card">
                 <div class="meta-row"><span class="badge paste">L7D Input</span></div>
                 <h3>Last 7 days TTAM export</h3>
-                <p>Paste the raw export with headers starting at A5. This data feeds current short-term pace and recent performance comparisons.</p>
+                <p>Paste the raw export with headers starting at A5. This data supports current short-term performance comparisons.</p>
               </article>
             </div>
           </section>
 
-          <section class="section" id="manual-updates" data-section>
+          <section class="section" id="manual-tabs" data-section>
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Manual Areas</div>
-                  <button class="hint" type="button" aria-label="Manual updates tip" data-tip="Manual edits should stay concentrated in Admin and Budget Overrides. Keeping that boundary sharp helps protect the automated views.">i</button>
+                  <div class="section-kicker">Manual Tabs</div>
                 </div>
                 <h2>Where manual updates belong</h2>
               </div>
@@ -1458,22 +1451,129 @@
             <div class="mini-table">
               <div class="mini-table-row">
                 <strong>Admin</strong>
-                <span>Update Current Quarter Goal, Total Call, BU, BLS, NCS, Business Center ID, and notes here. This is also where account details are kept across refreshes.</span>
+                <span>Use Admin for account-level fields such as Current Quarter Goal, Total Call, BU, Business Center ID, and notes.</span>
               </div>
               <div class="mini-table-row">
                 <strong>Budget Overrides</strong>
-                <span>Use Manual Override Budget and Notes only when the Scrum budget should not be used as-is for pacing.</span>
+                <span>Use Budget Overrides for campaign-level budget corrections when the Scrum budget should not be used directly for the current quarter.</span>
               </div>
               <div class="mini-table-row">
                 <strong>Call History</strong>
-                <span>You do not type here. It keeps past Total Call changes so you can review them later.</span>
+                <span>Call History is reference-only. It keeps past Total Call changes so prior values remain available.</span>
               </div>
             </div>
 
             <div class="callout">
-              <strong>Total Call rule</strong>
-              Total Call is always a manual value. It should be updated in Admin when it changes during the quarter.
+              <strong>Simple split</strong>
+              Admin is for account-level values. Budget Overrides is for campaign-level budget corrections.
             </div>
+          </section>
+
+          <section class="section" id="admin-tab-help" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Admin Tab</div>
+                  <button class="hint" type="button" aria-label="Admin tab tip" data-tip="Use Admin for account-level values that should stay with the workbook across refreshes. Do not use it for campaign-level budget corrections.">i</button>
+                </div>
+                <h2>How to use the Admin tab</h2>
+              </div>
+            </div>
+
+            <p class="section-lead">
+              Admin stores the manual account fields that should stay with the workbook across refreshes.
+            </p>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Current Quarter Goal</strong>
+                <span>Update this when the quarter target changes.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Total Call</strong>
+                <span>Update this manually when the account-level call changes. It does not come from pasted Scrum data.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Account fields</strong>
+                <span>Use Admin for BU, BLS, NCS, Business Center ID, and notes. Update these only when the source information changes.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Auto-filled fields</strong>
+                <span>Brand, account name, and advertiser details may fill from Scrum when available. Manual fields remain in Admin.</span>
+              </div>
+            </div>
+
+            <ul class="plain-list">
+              <li><strong>Review when values change:</strong> Current Quarter Goal, Total Call, and any manual account details.</li>
+              <li><strong>Leave in place during refreshes:</strong> Admin values stay with the workbook unless you clear manual inputs.</li>
+              <li><strong>Use Budget Overrides for campaign budgets:</strong> Do not try to manage quarter-boundary budget corrections in Admin.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Total Call rule</strong>
+              Total Call is always a manual value. Update it in Admin whenever it changes during the quarter.
+            </div>
+          </section>
+
+          <section class="section" id="budget-overrides-help" data-section>
+            <div class="section-header">
+              <div>
+                <div class="section-topline">
+                  <div class="section-kicker">Budget Overrides</div>
+                  <button class="hint" type="button" aria-label="Budget Overrides tip" data-tip="Use Budget Overrides only when the Scrum budget does not match the amount that belongs in the current quarter.">i</button>
+                </div>
+                <h2>How to use Budget Overrides</h2>
+              </div>
+            </div>
+
+            <p class="section-lead">
+              Budget Overrides is for quarter-specific budget corrections. If the Scrum budget already reflects the correct
+              amount for the current quarter, leave this tab blank.
+            </p>
+
+            <div class="mini-table">
+              <div class="mini-table-row">
+                <strong>Use it when</strong>
+                <span>A campaign crosses into or out of the current quarter, or when the Scrum budget should not be used directly for current-quarter pacing.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Enter</strong>
+                <span>The amount that belongs to the current quarter only, plus a short note so other users know why the override was added.</span>
+              </div>
+              <div class="mini-table-row">
+                <strong>Do not use it when</strong>
+                <span>The Scrum budget already reflects the correct amount for the quarter currently being tracked.</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Example assumption</strong>
+              The examples below assume the tracker is currently set to Q2. In every case, enter only the budget that belongs to Q2.
+            </div>
+
+            <details open>
+              <summary>A campaign that begins in Q1 and ends in Q3</summary>
+              <div class="details-body">
+                This campaign spans before and after the current quarter. Do not use the full campaign budget from Scrum for Q2 pacing.
+                In Budget Overrides, enter only the amount planned for Q2 and add a note that the campaign runs from Q1 to Q3.
+              </div>
+            </details>
+
+            <details>
+              <summary>A campaign that begins in Q1 and ends in Q2</summary>
+              <div class="details-body">
+                Part of the campaign budget belongs to Q1 and part belongs to Q2. If the tracker is on Q2, enter only the amount that still applies to Q2.
+                Do not include the Q1 portion that has already passed.
+              </div>
+            </details>
+
+            <details>
+              <summary>A campaign that begins in Q2 and ends in Q3</summary>
+              <div class="details-body">
+                This campaign starts in the current quarter and continues into the next one. Enter only the portion planned for Q2.
+                Leave the Q3 portion out of the override until Q3 is the quarter being tracked.
+              </div>
+            </details>
           </section>
 
           <section class="section" id="refresh-actions" data-section>
@@ -1481,7 +1581,7 @@
               <div>
                 <div class="section-topline">
                   <div class="section-kicker">Refresh Actions</div>
-                  <button class="hint" type="button" aria-label="Refresh tip" data-tip="The refresh menu is more modular now. Input-specific actions clean the data source first, then you choose which output tabs to redraw.">i</button>
+                  <button class="hint" type="button" aria-label="Refresh action tip" data-tip="Use the smallest refresh that matches your update. This keeps the workbook faster and makes troubleshooting easier.">i</button>
                 </div>
                 <h2>What each refresh does</h2>
               </div>
@@ -1490,7 +1590,7 @@
             <div class="grid two">
               <article class="card">
                 <h3>Refresh All Insights</h3>
-                <p>Use this when you updated more than one raw input tab, or when you want to rebuild the whole workbook view together.</p>
+                <p>Use this when you updated more than one raw input tab, or when you want to rebuild the workbook view together.</p>
               </article>
               <article class="card">
                 <h3>Refresh Scrum / QTD / L30D / L7D Only</h3>
@@ -1512,7 +1612,7 @@
 
             <div class="callout warn">
               <strong>Important</strong>
-              The input-specific "only" refresh actions no longer redraw every output tab. They update that input cleanly, then let you choose which output view to rebuild next.
+              The input-specific refresh actions update that source cleanly first. After that, choose which output tab you want to rebuild.
             </div>
           </section>
 
@@ -1520,8 +1620,7 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Save vs Clear</div>
-                  <button class="hint" type="button" aria-label="Save versus clear tip" data-tip="This is the best section to check before clearing anything. It shows which history survives refreshes and which actions truly reset current inputs.">i</button>
+                  <div class="section-kicker">What Stays / What Clears</div>
                 </div>
                 <h2>What stays and what clears</h2>
               </div>
@@ -1552,7 +1651,6 @@
               <div>
                 <div class="section-topline">
                   <div class="section-kicker">Archive</div>
-                  <button class="hint" type="button" aria-label="Archive tip" data-tip="Archive is the quarter-end move. It preserves the finished quarter before clearing quarter-specific working areas for the next cycle.">i</button>
                 </div>
                 <h2>Archive Current Quarter</h2>
               </div>
@@ -1570,7 +1668,7 @@
 
             <div class="callout">
               <strong>Use it when the quarter is complete</strong>
-              This is the quarter-end reset path. It is meant to preserve the finished quarter before the workbook is reused.
+              This is the quarter-end reset path. Use it after the quarter is finished and before reusing the workbook for the next quarter.
             </div>
           </section>
 
@@ -1578,19 +1676,18 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Review Routine</div>
-                  <button class="hint" type="button" aria-label="Weekly review tip" data-tip="If time is tight, start with Current Quarter Info and Pacing first. Those usually surface the biggest weekly pacing and budget questions quickest.">i</button>
+                  <div class="section-kicker">Weekly Review</div>
                 </div>
                 <h2>What to review each week</h2>
               </div>
             </div>
 
             <ul class="plain-list">
-              <li><strong>Current Quarter Info:</strong> review Total Call vs booked budget, spend, credits, DRR comparisons, and objective mix.</li>
-              <li><strong>Pacing:</strong> review campaign pacing, spend, credits, effective budgets, suggested daily spend, and pacing status.</li>
-              <li><strong>Weekly Scrum Changes:</strong> review the portfolio snapshot, credits, recent starts, recent endings, pauses, DRR changes, and budget changes.</li>
-              <li><strong>Budget Overrides:</strong> review quarter-boundary campaigns and anything missing a manual override where one is needed.</li>
-              <li><strong>Admin:</strong> review whenever account details, quarter goal, or Total Call values change.</li>
+              <li><strong>Current Quarter Info:</strong> review Total Call, booked budget, spend, credits, and overall account status.</li>
+              <li><strong>Pacing:</strong> review campaign pacing, spend, effective budgets, remaining budget, and suggested daily spend.</li>
+              <li><strong>Weekly Scrum Changes:</strong> review recent starts, endings, pauses, budget changes, and status changes.</li>
+              <li><strong>Budget Overrides:</strong> review quarter-boundary campaigns and confirm any override still matches the current quarter.</li>
+              <li><strong>Admin:</strong> review when account details, Current Quarter Goal, or Total Call values change.</li>
             </ul>
           </section>
 
@@ -1599,7 +1696,7 @@
               <div>
                 <div class="section-topline">
                   <div class="section-kicker">Troubleshooting</div>
-                  <button class="hint" type="button" aria-label="Troubleshooting tip" data-tip="These accordions are meant for fast scanning. Open the symptom that matches what you see instead of rereading the whole page.">i</button>
+                  <button class="hint" type="button" aria-label="Troubleshooting tip" data-tip="Open the issue that matches what you see. These fixes are meant to be used one symptom at a time.">i</button>
                 </div>
                 <h2>Common issues and quick fixes</h2>
               </div>
@@ -1643,12 +1740,12 @@
             <details>
               <summary>I replaced the tracker script with a newer version</summary>
               <div class="details-body">
-                Run <strong>Upgrade Workbook</strong> once before continuing. This is the safe path for older workbook layouts that need to move inputs into the current structure.
+                Run <strong>Upgrade Workbook</strong> once before continuing. This moves older workbook layouts into the current structure.
               </div>
             </details>
 
             <div class="footer-note">
-              Fastest recovery order: validate inputs, recreate missing tabs if needed, upgrade workbook if the script version changed, then refresh again.
+              Recovery order: validate inputs, recreate missing tabs if needed, run Upgrade Workbook if the script version changed, then refresh again.
             </div>
           </section>
 
@@ -1656,45 +1753,36 @@
             <div class="section-header">
               <div>
                 <div class="section-topline">
-                  <div class="section-kicker">Definitions</div>
-                  <button class="hint" type="button" aria-label="Definitions tip" data-tip="These plain-language definitions are useful when onboarding someone new or clarifying tracker terminology during review sessions.">i</button>
+                  <div class="section-kicker">Key Concepts</div>
                 </div>
-                <h2>Key concepts in plain language</h2>
+                <h2>Tracker-specific terms</h2>
               </div>
             </div>
 
             <div class="grid two">
               <article class="card">
                 <h3>Current Quarter Goal</h3>
-                <p>The quarter-level target you want the business to reach. This is maintained manually in Admin.</p>
+                <p>The quarter target maintained manually in Admin.</p>
               </article>
               <article class="card">
                 <h3>Total Call</h3>
-                <p>The current account-level call for the quarter. This is manual and does not come from pasted Scrum data.</p>
+                <p>The current account-level call for the quarter. Update it manually in Admin.</p>
               </article>
               <article class="card">
                 <h3>Budget Override</h3>
-                <p>A manual budget used when the raw Scrum budget should not be used directly for quarter pacing.</p>
+                <p>A manual budget used when the Scrum budget should not be used directly for the current quarter.</p>
               </article>
               <article class="card">
                 <h3>Quarter Boundary Campaign</h3>
-                <p>A campaign that crosses the quarter boundary and still has recent spend, so it may need special pacing treatment.</p>
-              </article>
-              <article class="card">
-                <h3>DRR</h3>
-                <p>Daily run rate. The tracker compares recent DRR to longer windows so it is easier to see if pacing is speeding up, slowing down, or holding steady.</p>
-              </article>
-              <article class="card">
-                <h3>Credits</h3>
-                <p>If Credits is present in the Scrum export, the tracker rolls it up into the quarter views automatically.</p>
-              </article>
-              <article class="card">
-                <h3>Objective Mix</h3>
-                <p>A compact account-level summary showing what share of activity is using each objective or product type.</p>
+                <p>A campaign that has either started before or will end after the current quarter. Use Budget Overrides to correct the applicable budget for this quarter.</p>
               </article>
               <article class="card">
                 <h3>Call History</h3>
-                <p>A saved record of manual Total Call changes over time so prior values are still available for reference.</p>
+                <p>A saved record of past Total Call updates so earlier manual values remain available for reference.</p>
+              </article>
+              <article class="card">
+                <h3>Upgrade Workbook</h3>
+                <p>A one-time action used after replacing an older tracker script so the workbook layout matches the current version.</p>
               </article>
             </div>
 
@@ -1704,6 +1792,8 @@
       </div>
     </div>
 
+    <div class="app-tooltip" id="app-tooltip" role="tooltip" aria-hidden="true"></div>
+
     <script>
       (function() {
         var root = document.documentElement;
@@ -1711,8 +1801,10 @@
         var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
         var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
         var hints = Array.prototype.slice.call(document.querySelectorAll('.hint'));
+        var tooltip = document.getElementById('app-tooltip');
         var pageProgress = document.getElementById('page-progress-bar');
         var tocProgress = document.getElementById('toc-progress-bar');
+        var activeHint = null;
 
         function setActive(id) {
           links.forEach(function(link) {
@@ -1733,6 +1825,49 @@
           var width = String(ratio * 100) + '%';
           if (pageProgress) pageProgress.style.width = width;
           if (tocProgress) tocProgress.style.width = width;
+        }
+
+        function hideTooltip() {
+          if (activeHint) activeHint.classList.remove('is-active');
+          activeHint = null;
+          if (!tooltip) return;
+          tooltip.classList.remove('is-visible');
+          tooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function positionTooltip(hint) {
+          if (!tooltip) return;
+
+          var rect = hint.getBoundingClientRect();
+          var tooltipRect = tooltip.getBoundingClientRect();
+          var left = rect.left + (rect.width / 2) - (tooltipRect.width / 2);
+          var top = rect.bottom + 12;
+
+          if (left < 12) left = 12;
+          if (left + tooltipRect.width > window.innerWidth - 12) {
+            left = window.innerWidth - tooltipRect.width - 12;
+          }
+
+          if (top + tooltipRect.height > window.innerHeight - 12) {
+            top = rect.top - tooltipRect.height - 12;
+          }
+
+          if (top < 12) top = 12;
+
+          tooltip.style.left = Math.round(left) + 'px';
+          tooltip.style.top = Math.round(top) + 'px';
+        }
+
+        function showTooltip(hint) {
+          if (!tooltip) return;
+
+          if (activeHint && activeHint !== hint) activeHint.classList.remove('is-active');
+          activeHint = hint;
+          activeHint.classList.add('is-active');
+          tooltip.textContent = hint.getAttribute('data-tip') || '';
+          tooltip.classList.add('is-visible');
+          tooltip.setAttribute('aria-hidden', 'false');
+          positionTooltip(hint);
         }
 
         function revealVisible(entries) {
@@ -1766,33 +1901,51 @@
           });
         });
 
-        function closeHints(except) {
-          hints.forEach(function(hint) {
-            if (hint !== except) hint.classList.remove('is-open');
-          });
-        }
-
         hints.forEach(function(hint) {
+          hint.addEventListener('mouseenter', function() {
+            showTooltip(hint);
+          });
+
+          hint.addEventListener('mouseleave', function() {
+            hideTooltip();
+          });
+
+          hint.addEventListener('focus', function() {
+            showTooltip(hint);
+          });
+
+          hint.addEventListener('blur', function() {
+            hideTooltip();
+          });
+
           hint.addEventListener('click', function(event) {
             event.preventDefault();
             event.stopPropagation();
-            var shouldOpen = !hint.classList.contains('is-open');
-            closeHints(shouldOpen ? hint : null);
-            hint.classList.toggle('is-open', shouldOpen);
+            if (activeHint === hint && tooltip && tooltip.classList.contains('is-visible')) {
+              hideTooltip();
+            } else {
+              showTooltip(hint);
+            }
           });
         });
 
         document.addEventListener('click', function() {
-          closeHints(null);
+          hideTooltip();
         });
 
         document.addEventListener('keydown', function(event) {
-          if (event.key === 'Escape') closeHints(null);
+          if (event.key === 'Escape') hideTooltip();
         });
 
         updateScrollProgress();
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
-        window.addEventListener('resize', updateScrollProgress);
+        window.addEventListener('scroll', function() {
+          if (activeHint) positionTooltip(activeHint);
+        }, { passive: true });
+        window.addEventListener('resize', function() {
+          updateScrollProgress();
+          if (activeHint) positionTooltip(activeHint);
+        });
 
         if (hero) {
           hero.addEventListener('pointermove', function(event) {
